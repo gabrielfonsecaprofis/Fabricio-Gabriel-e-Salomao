@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantiPráxis — Física Quântica: Ciência Real, Medicina e Combate à Pseudociência</title>
+  <meta name="description" content="Portal educacional acadêmico para o Ensino Médio e seminários do MNPEF sobre Física Quântica real, aplicações médicas, notícias científicas e combate às pseudociências." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Biblioteca QRCode.js via CDN (com fallback automático via API no script) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            qp: {
+              navy: '#0b172a',
+              cyan: '#0284c7',
+              violet: '#6d28d9',
+              bg: '#f8fafc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Transição suave entre abas */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sliders customizados e acessíveis */
+    input[type="range"].qp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"].qp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 23, 42, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].qp-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].qp-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    /* Barra espectral para o simulador do efeito fotoelétrico (200 nm a 750 nm) */
+    input[type="range"].spectrum-slider {
+      background: linear-gradient(
+        to right,
+        #4c1d95 0%,
+        #7c3aed 32%,
+        #2563eb 45%,
+        #06b6d4 54%,
+        #10b981 62%,
+        #eab308 71%,
+        #f97316 79%,
+        #dc2626 90%,
+        #7f1d1d 100%
+      );
+    }
+
+    /* Contêiner responsivo para Canvas */
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      background-color: #0b172a;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .canvas-shell canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Estilo dos contêineres de QR Code */
+    .qr-box img,
+    .qr-box canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+    }
+
+    /* Estilização de detalhes / acordeões */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- ==================== CABEÇALHO INSTITUCIONAL FIXO (STICKY) ==================== -->
+  <header class="sticky top-0 z-40 bg-[#0b172a] text-white shadow-lg border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 space-y-3">
+      <!-- Linha superior: Identidade + Botão de Projeção QR Code -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Emblema minimalista decorativo -->
+          <div class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#6d28d9] p-2 flex items-center justify-center shadow-inner border border-white/15" aria-hidden="true">
+            <span class="font-extrabold text-sm tracking-tighter text-white">QΨ</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+                Quanti<span class="text-sky-300">Práxis</span>
+              </span>
+              <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/30">
+                MNPEF • UESB
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5">
+              Física Quântica: Ciência Real, Medicina e Combate à Pseudociência
+            </p>
+          </div>
+        </div>
+
+        <button type="button" id="btn-header-qr" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#6d28d9] hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-md border border-white/20 transition-all flex items-center gap-2 shrink-0">
+          <span aria-hidden="true">📱</span>
+          <span>QR Code / Compartilhar</span>
+        </button>
+      </div>
+
+      <!-- Barra de Navegação com 4 Abas de Conteúdo Aprofundado -->
+      <nav aria-label="Navegação principal do portal" class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
+        <button type="button" data-tab="noticias" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border">
+          <span aria-hidden="true">📰</span>
+          <span class="truncate">Notícias, Mídia &amp; Medicina Real</span>
+        </button>
+        <button type="button" data-tab="fundamentos" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border">
+          <span aria-hidden="true">⚛️</span>
+          <span class="truncate">Fundamentos da Física Quântica</span>
+        </button>
+        <button type="button" data-tab="desmistificacao" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border">
+          <span aria-hidden="true">🔬</span>
+          <span class="truncate">Desmistificação Científica</span>
+        </button>
+        <button type="button" data-tab="transposicao" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border">
+          <span aria-hidden="true">🎓</span>
+          <span class="truncate">Transposição Didática &amp; Referências</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO INSTITUCIONAL + QR CODE EM PÁGINA ==================== -->
+  <section class="bg-gradient-to-br from-[#0b172a] via-[#132245] to-[#1e1b4b] text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Coluna de Apresentação -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs font-bold tracking-wide">
+            Mestrado Profissional em Ensino de Física (MNPEF) • Física Moderna, Saúde e Letramento Científico
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            QuantiPráxis: <span class="text-sky-300">O que é Quântico de Verdade?</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+            Da crise da Física Clássica e das aplicações reais na Medicina ao combate rigoroso às pseudociências quânticas nas redes sociais.
+          </p>
+
+          <!-- Pergunta-Guia em Destaque -->
+          <div class="rounded-2xl bg-white/10 border border-sky-400/30 p-4 backdrop-blur-sm">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 mb-1">
+              Pergunta-Guia e Critério Científico
+            </div>
+            <p class="text-sm sm:text-base font-bold text-white leading-snug">
+              “Como sabemos que isso funciona? Mecanismo físico + Equipamento + Protocolo + Evidência.”
+            </p>
+          </div>
+        </div>
+
+        <!-- Card Lateral com QR Code Pronto para Escaneamento -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-white text-slate-900 p-4 shadow-xl border border-slate-200 flex flex-col sm:flex-row lg:flex-col items-center gap-4 text-center">
+            <div class="space-y-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0284c7]">
+                Acesso Rápido no Seminário
+              </span>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">
+                Acesse no celular durante a apresentação
+              </p>
+            </div>
+
+            <div id="hero-qr-container" class="qr-box w-[132px] h-[132px] p-1.5 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
+              <!-- QR Code gerado automaticamente via JS -->
+            </div>
+
+            <div class="w-full space-y-2">
+              <p id="hero-qr-url-label" class="text-[11px] font-mono text-slate-500 break-all leading-tight px-1"></p>
+              <button type="button" id="btn-hero-qr-expand" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b172a] hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                🔍 Ampliar QR Code para Projeção
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL (4 ABAS) ==================== -->
+  <main id="main-content-top" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: NOTÍCIAS, MÍDIA & MEDICINA REAL                              -->
+    <!-- =================================================================== -->
+    <section id="panel-noticias" class="tab-panel active space-y-6">
+
+      <!-- Introdução Editorial -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Curadoria Jornalístico-Científica</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+              A Palavra “Quântico” na Imprensa, na Medicina e nas Redes Sociais
+            </h2>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="btn-expand-all-news" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition-colors">
+              Expandir todos
+            </button>
+            <button type="button" id="btn-collapse-all-news" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition-colors">
+              Recolher todos
+            </button>
+          </div>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          O termo <strong>“quântico”</strong> circula hoje em dois ecossistemas radicalmente opostos: de um lado, tecnologias de altíssimo rigor experimental presentes em hospitais públicos, centros de metrologia e smartphones; de outro, peças de divulgação sensacionalista e campanhas pseudocientíficas que sequestram o léxico da Física para vender falsas promessas. Os <strong>7 dossiês abaixo</strong> conectam notícias e aplicações reais aos seus fundamentos quânticos exatos, corrigindo exageros midiáticos e demarcando os limites clínicos de cada tecnologia.
+        </p>
+      </div>
+
+      <!-- Filtros Interativos por Status Científico -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar dossiês por status científico">
+          <button type="button" data-news-filter="Todos" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">
+            Todos (7)
+          </button>
+          <button type="button" data-news-filter="Tecnologia Consolidada / SUS" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">
+            🏥 Tecnologia Consolidada / SUS (5)
+          </button>
+          <button type="button" data-news-filter="Pesquisa de Fronteira" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">
+            🔬 Pesquisa de Fronteira (2)
+          </button>
+          <button type="button" data-news-filter="Alerta de Distorção Midiática" class="news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">
+            ⚠️ Alerta de Distorção Midiática (4)
+          </button>
+        </div>
+        <span id="news-count-label" class="text-xs font-semibold text-slate-500 shrink-0">
+          Exibindo 7 dossiês científicos
+        </span>
+      </div>
+
+      <!-- Grid dos 7 Dossiês Jornalístico-Científicos -->
+      <div id="news-grid" class="space-y-5">
+        <!-- Renderizado dinamicamente via JavaScript -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: FUNDAMENTOS DA FÍSICA QUÂNTICA                               -->
+    <!-- =================================================================== -->
+    <section id="panel-fundamentos" class="tab-panel space-y-8">
+
+      <!-- BLOCO 1: A CRISE DA FÍSICA CLÁSSICA -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#6d28d9]">Bloco 1 • Gênese Histórica e Epistemológica</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            A Crise da Física Clássica no Fim do Século XIX
+          </h2>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          A Mecânica Quântica não surgiu como uma filosofia esotérica, mas como resposta rigorosa a <strong>quatro fracassos experimentais concretos</strong> da síntese clássica (Mecânica Newtoniana + Eletromagnetismo de Maxwell + Termodinâmica Clássica):
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#0b172a] text-sky-300 text-xs flex items-center justify-center">1</span>
+              Radiação de Corpo Negro e Catástrofe do Ultravioleta
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Pelo teorema clássico da equipartição da energia (lei de Rayleigh-Jeans), um corpo aquecido em equilíbrio térmico deveria irradiar energia infinita em altas frequências (ultravioleta), contradizendo frontalmente as curvas espectrais medidas em laboratório.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#0b172a] text-sky-300 text-xs flex items-center justify-center">2</span>
+              Efeito Fotoelétrico e Frequência de Corte
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              A teoria ondulatória clássica previa que luz de qualquer cor, se suficientemente intensa, arrancaria elétrons de um metal. Na prática, existe uma <strong>frequência mínima de corte (ν₀)</strong> abaixo da qual nenhum elétron é ejetado, por maior que seja a intensidade luminosa.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#0b172a] text-sky-300 text-xs flex items-center justify-center">3</span>
+              Espectros Atômicos Discretos
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Gases atômicos rarefeitos excitados eletricamente (como o hidrogênio) não emitem um espectro contínuo de cores, mas <strong>linhas espectrais discretas</strong> e características de cada elemento químico, indicando transições entre estados de energia quantizados.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#0b172a] text-sky-300 text-xs flex items-center justify-center">4</span>
+              Estabilidade do Átomo
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Segundo o eletromagnetismo de Maxwell, um elétron em movimento circular acelerado ao redor do núcleo deveria irradiar ondas eletromagnéticas continuamente, perdendo energia e colapsando sobre o núcleo em cerca de <strong>10⁻¹¹ segundos</strong> — o que tornaria a matéria estável impossível.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- BLOCO 2: QUANTIZAÇÃO DE ENERGIA (PLANCK 1900 vs EINSTEIN 1905) + SVG 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Bloco 2 • Distinção Histórica Rigorosa</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Quantização de Energia: Max Planck (1900), Albert Einstein (1905) e o Fóton
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white">
+              1900 • Max Planck
+            </span>
+            <h3 class="font-extrabold text-slate-900">Osciladores Materiais Quantizados</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Para ajustar a curva da radiação de corpo negro, Planck postulou que os osciladores nas paredes da cavidade trocam energia em múltiplos inteiros de uma porção discreta (<em>quantum</em>): <strong>ΔE = h·ν</strong>, com <strong>h ≈ 6,626 × 10⁻³⁴ J·s</strong>. Planck inicialmente viu isso como um artifício matemático e continuou tratando a luz livre como onda contínua.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-violet-50 border border-violet-200 p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#6d28d9] text-white">
+              1905 • Albert Einstein
+            </span>
+            <h3 class="font-extrabold text-slate-900">Quanta de Luz e Efeito Fotoelétrico</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Einstein deu o salto conceitual decisivo ao propor que a <strong>própria radiação eletromagnética</strong> se propaga em pacotes discretos de energia: <strong>E = h·ν = h·c/λ</strong>. Na absorção fotoelétrica, um único pacote transfere toda a sua energia a um elétron: <strong>K_máx = h·ν − φ</strong> (sendo φ a função trabalho do metal).
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
+              1913–1926 • Bohr &amp; Lewis
+            </span>
+            <h3 class="font-extrabold text-sky-300">Transições Atômicas e o Termo “Fóton”</h3>
+            <p class="text-slate-200 leading-relaxed">
+              Niels Bohr (1913) aplicou a quantização aos níveis eletrônicos do átomo: ao saltar entre estados permitidos, o átomo absorve ou emite radiação de energia exata <strong>ΔE = E_f − E_i = h·ν</strong>. Apenas em <strong>1926</strong> o físico-químico <strong>Gilbert N. Lewis</strong> cunhou o nome <strong>fóton</strong> para o quantum de luz.
+            </p>
+          </div>
+        </div>
+
+        <!-- DIAGRAMA SVG 1 (COM LEGENDA OBRIGATÓRIA "Imagem gerada por IA") -->
+        <figure class="rounded-2xl bg-[#0b172a] border border-slate-800 p-4 sm:p-5 space-y-3">
+          <svg viewBox="0 0 760 300" class="w-full h-auto" role="img" aria-label="Figura 1 — Comparação entre energia contínua em rampa clássica e níveis discretos em escada quântica com salto eletrônico e emissão de fóton">
+            <defs>
+              <linearGradient id="gradRamp" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="gradSteps" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+
+            <!-- Lado Esquerdo: Rampa Clássica -->
+            <text x="175" y="28" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="800">FÍSICA CLÁSSICA • ENERGIA CONTÍNUA</text>
+            <line x1="48" y1="230" x2="310" y2="230" stroke="#64748b" stroke-width="2" />
+            <line x1="48" y1="230" x2="48" y2="54" stroke="#64748b" stroke-width="2" />
+            <text x="34" y="145" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" transform="rotate(-90 34 145)">ENERGIA (E)</text>
+
+            <polygon points="56,229 292,76 292,229" fill="url(#gradRamp)" stroke="#64748b" stroke-width="2.2" />
+            <circle cx="172" cy="144" r="10" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+            <text x="175" y="255" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700">Qualquer valor de energia é permitido</text>
+            <text x="175" y="274" text-anchor="middle" fill="#94a3b8" font-size="11">(Analogia de uma rampa lisa e contínua)</text>
+
+            <!-- Divisória central -->
+            <line x1="355" y1="26" x2="355" y2="282" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5" />
+
+            <!-- Lado Direito: Escada Quântica -->
+            <text x="562" y="28" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">FÍSICA QUÂNTICA • NÍVEIS DISCRETOS</text>
+            <line x1="400" y1="230" x2="725" y2="230" stroke="#64748b" stroke-width="2" />
+            <line x1="400" y1="230" x2="400" y2="54" stroke="#64748b" stroke-width="2" />
+            <text x="386" y="145" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700" transform="rotate(-90 386 145)">ENERGIA (E)</text>
+
+            <!-- Escada de Níveis -->
+            <polyline points="414,229 414,194 494,194 494,146 588,146 588,92 708,92 708,229" fill="url(#gradSteps)" stroke="#0284c7" stroke-width="3" />
+            <text x="454" y="214" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">E₁ (n = 1)</text>
+            <text x="541" y="168" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">E₂ (n = 2)</text>
+            <text x="648" y="114" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800">E₃ (n = 3)</text>
+
+            <!-- Estados do elétron e setas de transição -->
+            <circle cx="454" cy="184" r="8" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+            <circle cx="648" cy="82" r="8" fill="#fde047" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Seta de absorção (subida) -->
+            <path d="M 462 176 Q 510 92 634 80" fill="none" stroke="#facc15" stroke-width="2.6" stroke-dasharray="6 4" />
+            <polygon points="631,74 641,80 632,86" fill="#facc15" />
+
+            <!-- Seta de emissão (descida) -->
+            <path d="M 642 92 Q 614 148 552 142" fill="none" stroke="#c084fc" stroke-width="2.4" />
+            <polygon points="555,137 545,142 554,147" fill="#c084fc" />
+
+            <!-- Caixa da equação -->
+            <rect x="444" y="54" width="160" height="30" rx="8" fill="#172554" stroke="#facc15" stroke-width="1.2" />
+            <text x="524" y="73" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">ΔE = E_f − E_i = h·ν</text>
+
+            <!-- Fóton emitido -->
+            <path d="M 608 134 q 7 -7 14 0 t 14 0 t 14 0 t 14 0" fill="none" stroke="#c084fc" stroke-width="2.4" />
+            <text x="640" y="156" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="700">Fóton emitido (h·ν)</text>
+
+            <text x="562" y="255" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700">Não existem estados intermediários entre degraus</text>
+            <text x="562" y="274" text-anchor="middle" fill="#7dd3fc" font-size="11">Salto quântico = menor transição discreta permitida (~10⁻¹⁹ J)</text>
+          </svg>
+          <figcaption class="text-xs text-slate-300 text-center border-t border-slate-800 pt-2.5">
+            <strong>Figura 1 — Rampa Clássica vs. Escada Quântica e Transições Atômicas (Imagem gerada por IA)</strong>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- BLOCO 3: ESCALAS DA MATÉRIA, DE BROGLIE E DECOERÊNCIA TÉRMICA -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Bloco 3 • Fronteira Quântico–Clássico</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Escalas da Matéria, Comprimento de de Broglie e Decoerência Quântica Térmica
+          </h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Um erro frequente na divulgação simplificada é dizer apenas que “a Física Quântica só vale para coisas pequenas”. Na verdade, <strong>existem fenômenos quânticos macroscópicos</strong> em condições laboratoriais extremamente controladas (próximas de 0 K ou com isolamento severo), como a <strong>supercondutividade</strong>, a <strong>superfluidez do hélio</strong> e os <strong>condensados de Bose-Einstein (BEC)</strong> — além da própria estabilidade da matéria sólida (Princípio da Exclusão de Pauli). O fator decisivo que impede “superposição de pensamentos” ou “telepatia quântica” no corpo humano é a <strong>decoerência quântica térmica</strong>: a ~310 K (37 °C), a energia térmica média é <strong>k_B·T ≈ 26 meV</strong>, e colisões incessantes com moléculas de água e fótons infravermelhos destroem qualquer coerência de fase em tempos menores que <strong>10⁻²⁰ segundos</strong>.
+        </p>
+
+        <!-- Comparação quantitativa de de Broglie -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4 text-xs sm:text-sm space-y-1">
+            <div class="font-extrabold text-[#0284c7]">Elétron em um Átomo (Escala Quântica)</div>
+            <div class="font-mono font-bold text-slate-900">λ = h / p = h / (m·v) ≈ 10⁻¹⁰ m</div>
+            <p class="text-slate-700">
+              O comprimento de onda de de Broglie é da <strong>mesma ordem do próprio átomo</strong>: o caráter ondulatório e a quantização dominam completamente a dinâmica.
+            </p>
+          </div>
+          <div class="rounded-xl bg-slate-900 text-white p-4 text-xs sm:text-sm space-y-1">
+            <div class="font-extrabold text-amber-300">Ser Humano de 70 kg andando a 1 m/s</div>
+            <div class="font-mono font-bold text-sky-300">λ = (6,63 × 10⁻³⁴) / (70 × 1) ≈ 9,5 × 10⁻³⁶ m</div>
+            <p class="text-slate-300">
+              Um comprimento de onda <strong>trilionésimos de trilionésimos de vezes menor que um próton</strong>, totalmente indetectável — somado à decoerência instantânea a 310 K.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabela Interativa / Informativa das 5 Escalas -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#0b172a] text-white">
+                <th class="p-3.5 font-bold">Escala Física</th>
+                <th class="p-3.5 font-bold">Ordem de Grandeza</th>
+                <th class="p-3.5 font-bold">Regime Físico Dominante</th>
+                <th class="p-3.5 font-bold">Efeitos Quânticos e Papel da Decoerência</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-extrabold text-slate-900">🧍 Corpo Humano</td>
+                <td class="p-3.5 font-mono font-bold text-[#0284c7]">~ 1 m (10⁰ m)</td>
+                <td class="p-3.5 text-slate-700">Macroscópico clássico (Mecânica, Termodinâmica, Fisiologia)</td>
+                <td class="p-3.5 text-slate-700">Ambiente quente (310 K, k_B·T ≈ 26 meV) e úmido. Decoerência em &lt; 10⁻²⁰ s impede superposições coerentes globais.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-extrabold text-slate-900">🧫 Célula Biológica</td>
+                <td class="p-3.5 font-mono font-bold text-[#0284c7]">~ 10⁻⁵ m (10 μm)</td>
+                <td class="p-3.5 text-slate-700">Biofísica mesoscópica e transporte eletroquímico</td>
+                <td class="p-3.5 text-slate-700">Ruído térmico browniano intenso no citoplasma aquoso. Células não possuem “frequência vibracional quântica” única em Hz.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-extrabold text-slate-900">🧬 Molécula / Proteína</td>
+                <td class="p-3.5 font-mono font-bold text-[#6d28d9]">~ 10⁻⁹ m (1 nm)</td>
+                <td class="p-3.5 text-slate-700">Fronteira Químico–Quântica (orbitais e fotoquímica)</td>
+                <td class="p-3.5 text-slate-700">Absorção ressonante de fótons (Terapia Fotodinâmica, Fotobiomodulação) e estudos de Biologia Quântica (tunelamento em enzimas/DNA).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-extrabold text-slate-900">⚛️ Átomo</td>
+                <td class="p-3.5 font-mono font-bold text-[#6d28d9]">~ 10⁻¹⁰ m (0,1 nm)</td>
+                <td class="p-3.5 text-slate-700">Domínio pleno da Mecânica Quântica (Schrödinger)</td>
+                <td class="p-3.5 text-slate-700">Níveis discretos (espaçamento ~1–10 eV &gt;&gt; k_B·T), saltos quânticos, emissão estimulada (Laser) e relógios atômicos (GPS).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-extrabold text-slate-900">🎯 Núcleo Atômico</td>
+                <td class="p-3.5 font-mono font-bold text-emerald-700">~ 10⁻¹⁵ m (1 fm)</td>
+                <td class="p-3.5 text-slate-700">Física Nuclear, Interação Forte e Spin Nuclear</td>
+                <td class="p-3.5 text-slate-700">Spin dos prótons de hidrogênio (¹H) explorado na Ressonância Magnética (precessão de Larmor e relaxação T1/T2).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BLOCO 4: SUPERPOSIÇÃO, REGRA DE BORN, MEDIÇÃO E GATO DE SCHRÖDINGER -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#6d28d9]">Bloco 4 • Formalismo Conceitual Acessível</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Superposição, Regra de Born, Princípio da Incerteza e o Gato de Schrödinger
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900">Superposição Linear e Regra de Born</h3>
+            <p class="font-mono font-bold text-[#6d28d9] bg-white px-3 py-1.5 rounded-lg border border-indigo-200 inline-block">
+              |ψ⟩ = c₁|φ₁⟩ + c₂|φ₂⟩ &nbsp;•&nbsp; P₁ = |c₁|², &nbsp;P₂ = |c₂|²
+            </p>
+            <p class="text-slate-700 leading-relaxed">
+              Um sistema quântico isolado pode existir numa combinação linear de estados básicos, gerando <strong>interferência entre amplitudes de probabilidade</strong> (como na dupla fenda). Quando medido, o resultado é <strong>intrinsecamente aleatório</strong> segundo a Regra de Born (P₁ + P₂ = 1): nenhum observador pode “escolher” o resultado obtido.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900">Medição ≠ Consciência &amp; Princípio da Incerteza</h3>
+            <p class="font-mono font-bold text-[#0284c7] bg-white px-3 py-1.5 rounded-lg border border-sky-200 inline-block">
+              Δx · Δp ≥ ℏ / 2
+            </p>
+            <p class="text-slate-700 leading-relaxed">
+              Na Mecânica Quântica, “medição” significa <strong>interação física</strong> com um detector ou com o ambiente (fótons, moléculas de ar) que registra informação sobre o estado, jamais “olhar humano” ou “mente consciente”. O Princípio da Incerteza de Heisenberg expressa um limite fundamental da própria natureza ondulatória, não mera imperfeição dos aparelhos.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#0b172a] text-white p-4 sm:p-5 text-xs sm:text-sm leading-relaxed">
+          <strong class="text-amber-300 block mb-1">Contexto Histórico do Gato de Schrödinger (1935):</strong>
+          Erwin Schrödinger não propôs o famoso experimento mental do gato na caixa para afirmar que seres vivos ficam “vivos e mortos ao mesmo tempo”. Pelo contrário: tratou-se de uma <strong>crítica (redução ao absurdo)</strong> dirigida à extrapolação ingênua da superposição atômica para objetos macroscópicos. Hoje, a teoria da decoerência explica quantitativamente por que um sistema macroscópico acoplado ao ambiente jamais mantém coerência quântica entre estados macroscopicamente distintos.
+        </div>
+      </div>
+
+      <!-- BLOCO 5: DIAGRAMA DE JABLONSKI DA TERAPIA FOTODINÂMICA NO SUS (SVG 2) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Bloco 5 • Física Quântica Aplicada à Medicina Pública</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Mecanismo Quântico-Fotoquímico da Terapia Fotodinâmica (SUS)
+          </h2>
+        </div>
+
+        <figure class="rounded-2xl bg-[#0b172a] border border-slate-800 p-4 sm:p-5 space-y-3">
+          <svg viewBox="0 0 760 320" class="w-full h-auto" role="img" aria-label="Figura 2 — Diagrama de Jablonski Simplificado da Terapia Fotodinâmica mostrando excitação por fóton de 630 nm e geração de oxigênio singleto">
+            <text x="380" y="26" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="800">
+              DIAGRAMA DE JABLONSKI SIMPLIFICADO • TERAPIA FOTODINÂMICA (CEPOF/USP • SUS)
+            </text>
+
+            <!-- Coluna 1: Fotossensibilizador PpIX (Singletos) -->
+            <rect x="26" y="46" width="245" height="214" rx="12" fill="#111c33" stroke="#1e293b" />
+            <text x="148" y="68" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">FOTOSSENSIBILIZADOR (PpIX)</text>
+
+            <!-- Nível S1 -->
+            <line x1="58" y1="108" x2="225" y2="108" stroke="#f87171" stroke-width="4" />
+            <text x="44" y="112" text-anchor="end" fill="#fca5a5" font-size="12" font-weight="800">S₁</text>
+            <text x="148" y="96" text-anchor="middle" fill="#fecaca" font-size="10.5">Estado Singleto Excitado</text>
+
+            <!-- Nível S0 -->
+            <line x1="58" y1="226" x2="225" y2="226" stroke="#38bdf8" stroke-width="4" />
+            <text x="44" y="230" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="800">S₀</text>
+            <text x="148" y="244" text-anchor="middle" fill="#94a3b8" font-size="10.5">Estado Singleto Fundamental</text>
+
+            <!-- Seta de Absorção -->
+            <line x1="115" y1="220" x2="115" y2="118" stroke="#ef4444" stroke-width="3.2" />
+            <polygon points="108,121 115,109 122,121" fill="#ef4444" />
+            <rect x="128" y="148" width="132" height="44" rx="8" fill="#450a0a" stroke="#f87171" stroke-width="1.2" />
+            <text x="194" y="166" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800">Fóton LED ~630 nm</text>
+            <text x="194" y="182" text-anchor="middle" fill="#fca5a5" font-size="10.5">E = h·c/λ ≈ 1,97 eV</text>
+
+            <!-- Cruzamento intersistemas -->
+            <path d="M 232 108 Q 290 120 330 148" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-dasharray="6 4" />
+            <polygon points="325,152 336,152 331,142" fill="#c084fc" />
+            <text x="296" y="106" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="800">Cruzamento</text>
+            <text x="296" y="120" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="800">Intersistemas</text>
+            <text x="296" y="133" text-anchor="middle" fill="#a78bfa" font-size="9.5">(Inversão de spin)</text>
+
+            <!-- Coluna 2: Estado Tripleto T1 -->
+            <rect x="336" y="114" width="166" height="146" rx="12" fill="#1b1438" stroke="#6d28d9" stroke-width="1.4" />
+            <line x1="358" y1="158" x2="480" y2="158" stroke="#a855f7" stroke-width="4" />
+            <text x="419" y="144" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="800">Tripleto Excitado (T₁)</text>
+            <text x="419" y="182" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Tempo de vida longo</text>
+            <text x="419" y="198" text-anchor="middle" fill="#cbd5e1" font-size="10.5">(permite colisão com O₂)</text>
+            <text x="419" y="226" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">Retorno T₁ → S₀ cede</text>
+            <text x="419" y="240" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700">energia ao oxigênio</text>
+
+            <!-- Seta para Oxigênio -->
+            <line x1="504" y1="158" x2="546" y2="158" stroke="#10b981" stroke-width="3.2" />
+            <polygon points="544,151 556,158 544,165" fill="#10b981" />
+
+            <!-- Coluna 3: Oxigênio Singleto e Ação no Tumor -->
+            <rect x="558" y="46" width="176" height="214" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.6" />
+            <text x="646" y="72" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="800">³O₂ → ¹O₂</text>
+            <text x="646" y="92" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Oxigênio Singleto</text>
+
+            <rect x="574" y="106" width="144" height="58" rx="8" fill="#022c22" stroke="#10b981" />
+            <text x="646" y="125" text-anchor="middle" fill="#d1fae5" font-size="10.5" font-weight="700">Espécie altamente reativa</text>
+            <text x="646" y="141" text-anchor="middle" fill="#a7f3d0" font-size="10">Difusão: dezenas de nm</text>
+            <text x="646" y="155" text-anchor="middle" fill="#a7f3d0" font-size="10">Vida: ~microssegundos</text>
+
+            <text x="646" y="188" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">Ação Seletiva no Tumor</text>
+            <text x="646" y="206" text-anchor="middle" fill="#d1fae5" font-size="10">Oxida membranas e organelas</text>
+            <text x="646" y="221" text-anchor="middle" fill="#d1fae5" font-size="10">das células neoplásicas,</text>
+            <text x="646" y="236" text-anchor="middle" fill="#d1fae5" font-size="10">preservando tecido sadio.</text>
+
+            <!-- Faixa de Rodapé Técnico -->
+            <rect x="26" y="274" width="708" height="32" rx="8" fill="#1e293b" />
+            <text x="380" y="294" text-anchor="middle" fill="#e2e8f0" font-size="11">
+              Protocolo SUS (CONITEC, 2023): Carcinoma Basocelular de baixo risco • Incubação ~3 h • Iluminação ~20 min • Regressão e cicatrização em semanas
+            </text>
+          </svg>
+          <figcaption class="text-xs text-slate-300 text-center border-t border-slate-800 pt-2.5">
+            <strong>Figura 2 — Mecanismo Quântico-Fotoquímico da Terapia Fotodinâmica / Diagrama de Jablonski Simplificado (Imagem gerada por IA)</strong>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- BLOCO 6: DOIS SIMULADORES DEMONSTRATIVOS PARA PROJEÇÃO NO SEMINÁRIO -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Bloco 6 • Recursos Demonstrativos para Projeção</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+              Simuladores Interativos em HTML5 Canvas
+            </h2>
+          </div>
+          <span class="text-xs text-slate-500">Projetados para demonstração conceitual ao vivo em sala ou seminário</span>
+        </div>
+
+        <!-- SIMULADOR 1: QUANTIZAÇÃO DA LUZ & EFEITO FOTOELÉTRICO -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-[#0b172a] to-[#0284c7] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Demonstração 1 • Efeito Fotoelétrico</span>
+              <h3 class="text-base sm:text-lg font-extrabold">Quantização da Luz: Frequência de Corte e Energia do Fóton</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/15 px-3 py-1 rounded-full">
+              E = h·c/λ &nbsp;|&nbsp; K_máx = h·ν − φ
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-6 space-y-4">
+            <figure class="space-y-2">
+              <div class="canvas-shell h-[260px] sm:h-[295px]">
+                <canvas id="canvas-photoelectric" aria-label="Simulador interativo do Efeito Fotoelétrico"></canvas>
+              </div>
+              <figcaption class="text-xs text-slate-500 text-center italic">
+                Visualização interativa gerada por IA para fins didáticos — Simulação da incidência de fótons e ejeção de fotoelétrons.
+              </figcaption>
+            </figure>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Controles -->
+              <div class="lg:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-4">
+                <div>
+                  <span class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                    Metal Alvo (Função Trabalho φ):
+                  </span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-metal="na" class="metal-btn p-2.5 rounded-xl border-2 text-center transition-all">
+                      <div class="text-xs sm:text-sm font-extrabold">Sódio (Na)</div>
+                      <div class="text-[11px] font-mono">φ = 2,30 eV</div>
+                    </button>
+                    <button type="button" data-metal="zn" class="metal-btn p-2.5 rounded-xl border-2 text-center transition-all">
+                      <div class="text-xs sm:text-sm font-extrabold">Zinco (Zn)</div>
+                      <div class="text-[11px] font-mono">φ = 4,30 eV</div>
+                    </button>
+                    <button type="button" data-metal="cu" class="metal-btn p-2.5 rounded-xl border-2 text-center transition-all">
+                      <div class="text-xs sm:text-sm font-extrabold">Cobre (Cu)</div>
+                      <div class="text-[11px] font-mono">φ = 4,70 eV</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label for="pe-lambda" class="text-xs sm:text-sm font-bold text-slate-800">
+                      Comprimento de Onda (λ)
+                    </label>
+                    <span id="pe-lambda-val" class="text-xs font-extrabold font-mono px-2.5 py-0.5 rounded-lg bg-[#0b172a] text-sky-300">
+                      420 nm
+                    </span>
+                  </div>
+                  <input id="pe-lambda" type="range" min="200" max="750" step="5" value="420" class="w-full qp-slider spectrum-slider" />
+                  <div class="flex justify-between text-[11px] text-slate-500 font-semibold mt-1">
+                    <span>200 nm (UV)</span>
+                    <span>475 nm (Azul)</span>
+                    <span>750 nm (Vermelho)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label for="pe-intensity" class="text-xs sm:text-sm font-bold text-slate-800">
+                      Intensidade Luminosa (nº de fótons/s)
+                    </label>
+                    <span id="pe-intensity-val" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-800">
+                      60%
+                    </span>
+                  </div>
+                  <input id="pe-intensity" type="range" min="1" max="10" step="1" value="6" class="w-full qp-slider" />
+                </div>
+              </div>
+
+              <!-- Leituras Físicas -->
+              <div class="lg:col-span-6 space-y-3">
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="p-3 rounded-xl bg-[#0b172a] text-white">
+                    <div class="text-[11px] text-slate-400 uppercase font-semibold">E_fóton = h·c/λ</div>
+                    <div id="pe-efoton" class="text-base sm:text-lg font-extrabold text-sky-300 mt-0.5">2,95 eV</div>
+                    <div id="pe-freq" class="text-[11px] text-slate-300 font-mono">714 THz</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#0b172a] text-white">
+                    <div class="text-[11px] text-slate-400 uppercase font-semibold">Função φ</div>
+                    <div id="pe-phi" class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">2,30 eV</div>
+                    <div id="pe-cutoff" class="text-[11px] text-slate-300 font-mono">Corte: 539 nm</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#0b172a] text-white">
+                    <div class="text-[11px] text-slate-400 uppercase font-semibold">K_máx = h·ν − φ</div>
+                    <div id="pe-kmax" class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">0,65 eV</div>
+                    <div id="pe-band" class="text-[11px] text-slate-300">Violeta</div>
+                  </div>
+                </div>
+
+                <div id="pe-feedback-box" class="p-4 rounded-xl border text-xs sm:text-sm leading-relaxed">
+                  <!-- Atualizado via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULADOR 2: DUPLA FENDA, SUPERPOSIÇÃO & DECOERÊNCIA TÉRMICA -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-[#0b172a] to-[#6d28d9] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Demonstração 2 • Superposição vs. Decoerência</span>
+              <h3 class="text-base sm:text-lg font-extrabold">Dupla Fenda, Detector Físico e Agitação Térmica (0 K a 310 K)</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/15 px-3 py-1 rounded-full">
+              |ψ⟩ = c₁|fenda 1⟩ + c₂|fenda 2⟩
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-6 space-y-4">
+            <figure class="space-y-2">
+              <div class="canvas-shell h-[280px] sm:h-[315px]">
+                <canvas id="canvas-double-slit" aria-label="Simulador interativo da Dupla Fenda e Decoerência Térmica"></canvas>
+              </div>
+              <figcaption class="text-xs text-slate-500 text-center italic">
+                Visualização interativa gerada por IA para fins didáticos — Transição da interferência quântica coerente para o regime clássico por medição física ou decoerência térmica.
+              </figcaption>
+            </figure>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Controles -->
+              <div class="lg:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-4">
+                <!-- Toggle Detector Físico -->
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+                      Detector físico na fenda (sem observador humano olhando)
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                      Interação física com sensor grava o caminho em memória fechada.
+                    </div>
+                  </div>
+                  <button type="button" id="slit-detector-toggle" aria-pressed="false" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all shrink-0 border">
+                    DESLIGADO
+                  </button>
+                </div>
+
+                <!-- Slider Temperatura / Decoerência -->
+                <div>
+                  <div class="flex flex-wrap justify-between items-center gap-1 mb-1">
+                    <label for="slit-temp" class="text-xs sm:text-sm font-bold text-slate-800">
+                      Agitação Térmica / Acoplamento ao Ambiente
+                    </label>
+                    <span id="slit-temp-val" class="text-xs font-extrabold font-mono px-2.5 py-0.5 rounded-lg bg-[#0b172a] text-sky-300">
+                      0 K (Vácuo Isolado)
+                    </span>
+                  </div>
+                  <input id="slit-temp" type="range" min="0" max="310" step="5" value="0" class="w-full qp-slider" />
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <button type="button" data-temp-jump="0" class="temp-jump-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100">
+                      0 K (Vácuo Criogênico)
+                    </button>
+                    <button type="button" data-temp-jump="60" class="temp-jump-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100">
+                      60 K (Parcial)
+                    </button>
+                    <button type="button" data-temp-jump="310" class="temp-jump-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100">
+                      310 K (Corpo Humano • 37 °C)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="slit-btn-pause" class="px-3.5 py-2 rounded-xl bg-[#0b172a] hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                    ⏸️ Pausar
+                  </button>
+                  <button type="button" id="slit-btn-reset" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition-colors">
+                    🧹 Reiniciar Impactos
+                  </button>
+                </div>
+              </div>
+
+              <!-- Explicação Física em Tempo Real -->
+              <div class="lg:col-span-6 bg-[#0b172a] text-white rounded-xl p-4 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Visibilidade das franjas (Coerência):</span>
+                  <span id="slit-coherence-display" class="font-mono font-extrabold text-emerald-300">100%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="slit-coherence-bar" class="h-full bg-gradient-to-r from-[#0284c7] to-emerald-400 transition-all duration-300" style="width: 100%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-300">
+                  <span>Energia térmica k_B·T:</span>
+                  <span id="slit-kbt-display" class="font-mono font-bold text-amber-300">0,0 meV</span>
+                </div>
+                <div id="slit-feedback" class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                  <!-- Atualizado via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: DESMISTIFICAÇÃO CIENTÍFICA                                   -->
+    <!-- =================================================================== -->
+    <section id="panel-desmistificacao" class="tab-panel space-y-8">
+
+      <!-- BLOCO 1: DEMARCAÇÃO EPISTEMOLÓGICA E RISCOS DO CHARLATANISMO -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Bloco 1 • Epistemologia &amp; Saúde Pública</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            O que é Pseudociência e Critérios de Demarcação Científica
+          </h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Para combater pseudociências em sala de aula sem criar atritos culturais ou religiosos, é fundamental distinguir com clareza <strong>três domínios do conhecimento humano</strong>:
+        </p>
+
+        <!-- Quadro Comparativo em 3 Colunas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <article class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">
+              1. Ciência
+            </span>
+            <h3 class="font-extrabold text-slate-900">Conhecimento Testável e Autocorreção</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Formula modelos matemáticos e hipóteses <strong>falseáveis</strong> (Karl Popper), exige compatibilidade com leis conservadas (energia, termodinâmica), submete dados à <strong>revisão por pares</strong>, busca replicação independente e progride cumulativamente ao corrigir erros.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border-2 border-sky-200 bg-sky-50/50 p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white">
+              2. Não-Ciência Legítima
+            </span>
+            <h3 class="font-extrabold text-slate-900">Arte, Filosofia, Ética e Fé Pessoal</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Dimensões fundamentais da cultura humana que produzem sentido, beleza, valores éticos e espiritualidade — e <strong>não fingem ser ciência empírica</strong> nem se apropriam de equações físicas para prometer diagnósticos ou curas clínicas.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-4 space-y-2">
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-600 text-white">
+              3. Pseudociência
+            </span>
+            <h3 class="font-extrabold text-slate-900">Aparência Científica Sem Evidência</h3>
+            <p class="text-slate-700 leading-relaxed">
+              <strong>Fantasía-se de ciência</strong> usando jargões técnicos (“quântico”, “frequência”, “DNA”) sem mecanismo mensurável, recusa a falseabilidade, ignora evidências contrárias e pratica a <strong>inversão do ônus da prova</strong> (“prove que não funciona”).
+            </p>
+          </article>
+        </div>
+
+        <!-- Divisor de Águas e Riscos Concretos -->
+        <div class="rounded-2xl bg-[#0b172a] text-white p-5 space-y-3">
+          <div class="text-sm sm:text-base font-extrabold text-sky-300">
+            Divisor de Águas: Física Quântica na Medicina ≠ “Medicina / Cura Quântica” como Promessa
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Mesmo quando um produto pseudocientífico parece “inofensivo” (como água energizada ou sessões de alinhamento vibracional), o charlatanismo quântico produz <strong>quatro danos concretos</strong>: (1) <strong>Custo de oportunidade terapêutica</strong> (abandono de tratamentos médicos comprovados em doenças graves); (2) <strong>Atraso de diagnóstico precoce</strong>; (3) <strong>Prejuízo financeiro</strong> explorando vulnerabilidade emocional; e (4) <strong>Culpabilização do paciente</strong> (“você adoeceu porque vibrou negativo”).
+          </p>
+        </div>
+      </div>
+
+      <!-- BLOCO 2: ANATOMIA DAS 6 MAIORES DISTORÇÕES QUÂNTICAS -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#6d28d9]">Bloco 2 • Dossiê Comparativo Rigoroso</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Anatomia das 6 Maiores Distorções Quânticas nas Redes
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Distorção 1 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">1. “Frequência e Vibração das Emoções” (ex.: Escala de Hawkins em Hz)</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Abuso de Grandeza Física</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>Tabelas virais atribuem “20 Hz à vergonha”, “500 Hz ao amor” e “700 Hz à iluminação”, alegando que “elevar a frequência corporal” elimina doenças e atrai saúde.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real:</strong>
+                <p>Frequência (f ou ν, em <strong>Hertz, Hz = s⁻¹</strong>) exige especificar <em>o que oscila</em>, qual a amplitude, qual o valor numérico e qual instrumento mediu. Uma onda sonora de <strong>500 Hz</strong> é apenas a nota musical <strong>Si4</strong>; já uma onda eletromagnética de 500 Hz seria rádio ELF com comprimento de onda <strong>λ = c/f = 600 km</strong>! Energia (Joules/eV) também não é “aura”, mas grandeza física conservada.</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-950">
+              <strong>🔎 Teste das 3 Perguntas da Frequência:</strong> (1) <em>O que exatamente está oscilando?</em> (2) <em>Em quantos Hertz e medido com qual aparelho calibrado?</em> (3) <em>Qual é o mecanismo físico que conecta essa oscilação ao efeito prometido?</em>
+            </div>
+          </article>
+
+          <!-- Distorção 2 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">2. “Salto Quântico” como Mudança Gigante e Instantânea de Vida</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Inversão de Significado</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>Coaches e terapias prometem “dar um salto quântico” na prosperidade, na saúde ou na consciência, mudando de “linha temporal” pelo poder mental.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real:</strong>
+                <p>Na Física Atômica, o <strong>salto quântico</strong> é exatamente o oposto de algo gigantesco: é a <strong>menor transição discreta de energia possível</strong> entre dois estados estacionários de um sistema atômico ou molecular (da ordem de elétron-volts, <strong>~10⁻¹⁹ J</strong>), mediada pela absorção ou emissão de um fóton com ΔE = h·ν.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Distorção 3 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">3. “Superposição e o Observador Consciente Criam a Realidade”</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Coração do Misticismo Quântico</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>Alega que uma pessoa coexiste em superposição de “saúde e doença” e que basta “focar a consciência” para colapsar a função de onda no estado desejado.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1.5">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real (3 Refutações):</strong>
+                <p><strong>1) Medição ≠ consciência:</strong> qualquer interação física com um detector ou partícula do ambiente destrói a interferência, mesmo sem nenhum humano olhando.</p>
+                <p><strong>2) Regra de Born (P₁ = |c₁|²):</strong> o desfecho de uma medição é <em>intrinsecamente probabilístico</em>. Se fosse possível “escolher” o autovalor pelo pensamento, violaríamos o <strong>teorema de não-comunicação</strong> (permitindo sinais superluminais via emaranhamento).</p>
+                <p><strong>3) Gato de Schrödinger (1935):</strong> foi concebido justamente como crítica à extrapolação macroscópica de superposições.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Distorção 4 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">4. “Cura Quântica e Reprogramação do DNA pelo Pensamento”</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Risco Clínico Severo</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>Promete ativar “fitas quânticas adormecidas do DNA” ou curar tumores malignos por ondas mentais e protocolos de “cura quântica”.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real:</strong>
+                <p>Pensamentos correspondem a padrões eletroquímicos de disparos neuronais que geram campos magnéticos cerebrais minúsculos (<strong>~10⁻¹⁵ T</strong>, femtoteslas), incapazes de romper ou reorganizar ligações covalentes no DNA. A Biologia Quântica (como a pesquisa de tunelamento de prótons em pontes de hidrogênio) é ciência básica em escala molecular e não tem relação alguma com “reprogramação mental”.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Distorção 5 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">5. “Aparelhos de Biorressonância / Ressonadores Quânticos USB”</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Simulacro Tecnológico</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>Dispositivos baratos conectados via cabo USB a um notebook prometem escanear 40 órgãos, vitaminas e metais pesados em 60 segundos apenas segurando um bastão de metal.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real:</strong>
+                <p>Contraste direto de engenharia: a <strong>Ressonância Magnética</strong> real exige bobinas supercondutoras gerando <strong>1,5 T a 3 T</strong> e pulsos calibrados de radiofrequência; já a <strong>Magnetocardiografia (MCG)</strong> real exige salas blindadas e sensores <strong>SQUIDs ou OPMs</strong> para isolar sinais de <strong>10⁻¹¹ T</strong> do ruído geomagnético (~5 × 10⁻⁵ T). Um bastão USB apenas lê resistência elétrica superficial da pele (ou gera relatórios aleatórios).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Distorção 6 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">6. “Falácia da Mudança de Escala” (Tudo é feito de átomos, logo o corpo é quântico-coerente)</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Falácia de Composição</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-slate-800 space-y-1">
+                <strong class="text-rose-900 block">✕ O Mito nas Redes:</strong>
+                <p>“Como somos feitos de átomos e átomos obedecem à Física Quântica, então órgãos, sentimentos e relacionamentos humanos também obedecem à superposição e ao emaranhamento.”</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-1">
+                <strong class="text-emerald-900 block">✓ A Física Quântica Real:</strong>
+                <p>Trata-se de uma clássica <strong>falácia de composição</strong>: uma única molécula de água (H₂O) isolada não é “molhada” nem forma ondas do oceano — a fluidez é uma <strong>propriedade emergente</strong> coletiva. Da mesma forma, no organismo humano a 310 K, a <strong>decoerência térmica</strong> apaga a coerência quântica entre escalas antes que ela se manifeste em tecidos ou pensamentos.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BLOCO 3: POR QUE DEPOIMENTOS ENGANAM + PIRÂMIDE DA EVIDÊNCIA (SVG 3) + CHECKLIST -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Bloco 3 • Metodologia Científica e Evidências em Saúde</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Por que Depoimentos Sinceros Enganam &amp; Pirâmide das Evidências
+          </h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Um relato pessoal pode ser 100% honesto e, ainda assim, <strong>não provar relação de causa e efeito</strong>. Quatro fenômenos bem conhecidos explicam por que alguém melhora após uma prática sem eficácia física:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <div class="font-extrabold text-[#0b172a]">1. História Natural</div>
+            <p class="text-slate-600 leading-relaxed">Muitas doenças agudas e dores autolimitadas melhoram espontaneamente com a ação do próprio sistema imune ao longo dos dias.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <div class="font-extrabold text-[#0b172a]">2. Regressão à Média</div>
+            <p class="text-slate-600 leading-relaxed">Pacientes costumam buscar terapias no pico máximo de uma crise; estatisticamente, a tendência natural nos dias seguintes é o sintoma recuar.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <div class="font-extrabold text-[#0b172a]">3. Placebo e Acolhimento</div>
+            <p class="text-slate-600 leading-relaxed">A expectativa positiva e a escuta atenciosa aliviam a percepção subjetiva de dor ou ansiedade, sem alterar a causa biológica subjacente.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <div class="font-extrabold text-[#0b172a]">4. Viés &amp; Cotratamentos</div>
+            <p class="text-slate-600 leading-relaxed">É comum atribuir a melhora ao produto alternativo enquanto também houve uso de medicamentos convencionais ou mudança de rotina.</p>
+          </div>
+        </div>
+
+        <!-- DIAGRAMA SVG 3 + CHECKLIST DAS 6 PERGUNTAS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <figure class="lg:col-span-7 rounded-2xl bg-[#0b172a] border border-slate-800 p-4 flex flex-col justify-between gap-3">
+            <svg viewBox="0 0 560 320" class="w-full h-auto" role="img" aria-label="Figura 3 — Pirâmide das Evidências Científicas em Saúde desde estudos in vitro até revisões sistemáticas com metanálise">
+              <text x="280" y="24" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="800">
+                HIERARQUIA DE QUALIDADE DAS EVIDÊNCIAS EM SAÚDE
+              </text>
+
+              <!-- Nível 1: Topo (Metanálise) -->
+              <polygon points="280,44 352,98 208,98" fill="#059669" stroke="#6ee7b7" stroke-width="1.5" />
+              <text x="280" y="76" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">Revisões Sistemáticas</text>
+              <text x="280" y="90" text-anchor="middle" fill="#d1fae5" font-size="10" font-weight="700">&amp; Metanálises</text>
+
+              <!-- Nível 2: ECR Duplo-Cego -->
+              <polygon points="204,104 356,104 406,154 154,154" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5" />
+              <text x="280" y="128" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Ensaios Clínicos Randomizados (Duplo-Cegos)</text>
+              <text x="280" y="144" text-anchor="middle" fill="#e0f2fe" font-size="10">Grupo controle / placebo • Eliminação rigorosa de vieses</text>
+
+              <!-- Nível 3: Coorte / Caso-Controle -->
+              <polygon points="150,160 410,160 460,210 100,210" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.5" />
+              <text x="280" y="184" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Estudos Observacionais (Coorte e Caso-Controle)</text>
+              <text x="280" y="200" text-anchor="middle" fill="#ede9fe" font-size="10">Identificam correlações populacionais, mas exigem cautela causal</text>
+
+              <!-- Nível 4: Relatos de Caso e Base In Vitro / Animais -->
+              <polygon points="96,216 464,216 516,272 44,272" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="280" y="241" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800">Relatos de Caso, Opinião Clínica, Modelos Animais &amp; In Vitro</text>
+              <text x="280" y="259" text-anchor="middle" fill="#cbd5e1" font-size="10">Geração de hipóteses • ~90% dos achados in vitro/animais falham em humanos</text>
+
+              <!-- Seta lateral de força -->
+              <line x1="22" y1="264" x2="22" y2="58" stroke="#34d399" stroke-width="2.5" />
+              <polygon points="16,62 22,50 28,62" fill="#34d399" />
+              <text x="14" y="164" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="800" transform="rotate(-90 14 164)">MAIOR ROBUSTEZ CLÍNICA</text>
+
+              <text x="280" y="300" text-anchor="middle" fill="#94a3b8" font-size="10.5">
+                Depoimentos em redes sociais sequer integram a pirâmide de evidências científicas.
+              </text>
+            </svg>
+            <figcaption class="text-xs text-slate-300 text-center border-t border-slate-800 pt-2">
+              <strong>Figura 3 — Pirâmide das Evidências Científicas em Saúde (Imagem gerada por IA)</strong>
+            </figcaption>
+          </figure>
+
+          <!-- Checklist das 6 Perguntas Críticas -->
+          <div class="lg:col-span-5 rounded-2xl bg-sky-50 border border-sky-200 p-5 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+                Checklist Crítico
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+                “Tem estudo” ≠ “Está comprovado”
+              </h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Seis perguntas essenciais sempre que uma postagem citar “estudos científicos”:
+              </p>
+            </div>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-800 list-decimal pl-5">
+              <li><strong>Qual foi o tipo de estudo?</strong> (Células em placa, camundongos ou ensaio clínico humano?)</li>
+              <li><strong>Quantas pessoas participaram?</strong> (Amostra pequena aumenta o papel do acaso.)</li>
+              <li><strong>Houve grupo de comparação?</strong> (Placebo ou tratamento padrão de referência?)</li>
+              <li><strong>Os dados tiveram análise estatística rigorosa</strong> e revisão por pares independente?</li>
+              <li><strong>Outros grupos de pesquisa independentes</strong> reproduziram resultados semelhantes?</li>
+              <li><strong>A evidência realmente sustenta a indicação clínica anunciada</strong> na propaganda?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 4: DINÂMICA ALGORÍTMICA, RED FLAGS E EQUILÍBRIO CIENTÍFICO -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Bloco 4 • Letramento Midiático e Ceticismo Saudável</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Dinâmica Algorítmica, Sinais de Alerta (Red Flags) e Equilíbrio Científico
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- 6 Sinais de Alerta -->
+          <div class="lg:col-span-7 rounded-2xl bg-rose-50 border border-rose-200 p-5 space-y-3">
+            <h3 class="font-extrabold text-rose-950 text-base">🚩 6 Sinais de Alerta (Red Flags) em Postagens</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800">
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>1. “Cura tudo”</strong> ou garantia absoluta de resultado.</li>
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>2. “100% natural e sem riscos”</strong> (apelo à natureza; toda intervenção ativa tem limites).</li>
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>3. Teoria conspiratória</strong> (“a medicina tradicional não quer que você saiba”).</li>
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>4. Jargão vago</strong> com “energia”, “frequência” ou “vibração” sem unidade ou mecanismo.</li>
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>5. Depoimentos individuais</strong> apresentados como prova clínica principal.</li>
+              <li class="bg-white p-3 rounded-xl border border-rose-200"><strong>6. Venda comercial</strong> de produto, curso ou aparelho sem registro sanitário nem ensaios.</li>
+            </ul>
+          </div>
+
+          <!-- Psicologia Cognitiva & Algoritmos -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-5 space-y-3">
+            <h3 class="font-extrabold text-sky-300 text-base">📱 Por que Viraliza nas Redes?</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Pesquisas em psicologia cognitiva descrevem o <strong>“efeito do sedutor jargão científico”</strong>: inserir termos como <em>quântico</em> ou <em>neuro</em> aumenta artificialmente a credibilidade percebida mesmo quando a frase não faz sentido físico.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Somado a isso, o <strong>viés algorítmico de vídeos curtos</strong> (30 a 60 segundos) recompensa promessas simples, indignação e conclusões espetaculares sem método — enquanto explicações científicas sérias exigem contexto, nuances e cautela. <strong>Viralização mede engajamento, não verdade.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Equilíbrio Científico + Tabela de Pares Confundidores -->
+        <div class="rounded-2xl border-2 border-[#0284c7] bg-sky-50/50 p-5 space-y-4">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0284c7] text-white">
+              Equilíbrio Científico — Evite o Erro Inverso!
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              “Se tem a palavra quântico, é pseudociência” — essa regra também está errada!
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              O ceticismo científico saudável não rejeita uma ideia pelo nome, mas pergunta: <em>Qual é o fenômeno? Qual é o mecanismo? Como foi medido? Que evidência existe?</em> Compare os <strong>Pares Confundidores</strong> abaixo:
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0b172a] text-white">
+                  <th class="p-3 font-bold">✓ Aplicação Científica Real (Mecanismo + Evidência)</th>
+                  <th class="p-3 font-bold">✕ Distorção Pseudocientífica (Nome Parecido)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3.5 text-emerald-950 bg-emerald-50/40">
+                    <strong>Ressonância Magnética (RM):</strong> spin nuclear do ¹H sob campos de 1,5–3 T e pulsos de radiofrequência calibrados.
+                  </td>
+                  <td class="p-3.5 text-rose-950 bg-rose-50/40">
+                    <strong>Biorressonância Quântica USB:</strong> bastão metálico barato sem blindagem nem sensor quântico real.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 text-emerald-950 bg-emerald-50/40">
+                    <strong>Terapia Fotodinâmica no SUS:</strong> absorção de LED 630 nm pela PpIX gerando oxigênio singleto (¹O₂) para CBC de baixo risco.
+                  </td>
+                  <td class="p-3.5 text-rose-950 bg-rose-50/40">
+                    <strong>Cura por Frequência Mental / Vibracional:</strong> promessa de eliminar tumores “colapsando a função de onda” pelo pensamento.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 text-emerald-950 bg-emerald-50/40">
+                    <strong>Pontos Quânticos em Bioimagem:</strong> nanocristais semicondutores (2–10 nm) com fluorescência por confinamento quântico (Nobel 2023).
+                  </td>
+                  <td class="p-3.5 text-rose-950 bg-rose-50/40">
+                    <strong>Água Quântica Estruturada:</strong> alegação sem base física de que a água retém “memória vibracional” terapêutica.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 text-emerald-950 bg-emerald-50/40">
+                    <strong>Segunda Revolução Quântica:</strong> engenharia de qubits, criptografia quântica e sensores atômicos de alta precisão.
+                  </td>
+                  <td class="p-3.5 text-rose-950 bg-rose-50/40">
+                    <strong>Coach Quântico / Mesa Radiônica:</strong> apropriação metafórica do vocabulário quântico para vendas de autoajuda.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: TRANSPOSIÇÃO DIDÁTICA & REFERÊNCIAS (SEMINÁRIO MNPEF)        -->
+    <!-- =================================================================== -->
+    <section id="panel-transposicao" class="tab-panel space-y-8">
+
+      <!-- BLOCO 1: REVISÃO CRÍTICA DE MATERIAL DIDÁTICO (8 APRIMORAMENTOS) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#6d28d9]">Bloco 1 • Análise Crítica no MNPEF</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Estudo de Caso: 8 Aprimoramentos Conceituais, Históricos e Epistemológicos nos Slides Originais
+          </h2>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Parte fundamental da formação no Mestrado Profissional em Ensino de Física consiste em <strong>auditar criticamente materiais didáticos</strong> antes de levá-los à sala de aula, prevenindo obstáculos epistemológicos e imprecisões técnicas. A tabela abaixo sintetiza os oito refinamentos executados sobre a sequência original:
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#0b172a] text-white">
+                <th class="p-3 font-bold w-12 text-center">#</th>
+                <th class="p-3 font-bold">Tema / Slide Original</th>
+                <th class="p-3 font-bold">Ponto de Atenção Identificado</th>
+                <th class="p-3 font-bold">Refinamento Científico e Didático Aplicado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">1</td>
+                <td class="p-3 font-bold text-slate-900">Escalas da Matéria (Slide 6)</td>
+                <td class="p-3 text-slate-600">Associava fenômenos quânticos apenas a “escalas muito pequenas”.</td>
+                <td class="p-3 text-slate-800">Matização incluindo efeitos quânticos macroscópicos controlados (supercondutividade, BEC) e introdução da <strong>decoerência térmica (k_B·T ≈ 26 meV a 310 K)</strong> como barreira real contra o misticismo no corpo humano.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">2</td>
+                <td class="p-3 font-bold text-slate-900">Origem do Quantum (Slide 7)</td>
+                <td class="p-3 text-slate-600">Fundia Planck (1900) com fótons sem distinguir Einstein (1905); infográfico tinha erros gráficos (“idéia”, “físis físicas”).</td>
+                <td class="p-3 text-slate-800">Distinção histórica rigorosa: <strong>Planck (1900)</strong> quantizou os osciladores materiais; <strong>Einstein (1905)</strong> propôs os quanta de luz no efeito fotoelétrico; <strong>Lewis (1926)</strong> nomeou o fóton.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">3</td>
+                <td class="p-3 font-bold text-slate-900">GPS e Ressonância Magnética (Slide 8)</td>
+                <td class="p-3 text-slate-600">Descrições genéricas (“conhecimentos físicos avançados” e “propriedades quânticas dos átomos”).</td>
+                <td class="p-3 text-slate-800">Explicitação dos mecanismos: <strong>GPS</strong> (relógios atômicos Cs/Rb + Relatividade Especial e Geral ≈ +38 μs/dia) e <strong>RM</strong> (spin nuclear do ¹H, efeito Zeeman, frequência de Larmor e radiofrequência não ionizante).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">4</td>
+                <td class="p-3 font-bold text-slate-900">Magnetocardiografia (Slides 9–10)</td>
+                <td class="p-3 text-slate-600">Grafia PT-PT (“contacto”, “elétrodos”, “detetar”) e separação imprecisa entre “OPMs” e “vapor de césio”.</td>
+                <td class="p-3 text-slate-800">Padronização para PT-BR e distinção física clara entre <strong>SQUIDs</strong> (supercondutores/Efeito Josephson) e <strong>OPMs</strong> (que utilizam justamente vapor alcalino de césio ou rubídio).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">5</td>
+                <td class="p-3 font-bold text-slate-900">Terapia Fotodinâmica no SUS (Slide 11)</td>
+                <td class="p-3 text-slate-600">Exageros jornalísticos (“murchar em tempo real”, “resolve em 20 minutos”, citação genérica a lasers).</td>
+                <td class="p-3 text-slate-800">Rigor clínico segundo a <strong>CONITEC (2023)</strong>: indicação restrita ao CBC de baixo risco, incubação prévia (~3 h), irradiação de ~20 min (LED ~630 nm no aparelho LINCE/USP) e cicatrização ao longo de semanas via oxigênio singleto (¹O₂).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">6</td>
+                <td class="p-3 font-bold text-slate-900">Oncologia Molecular e DNA (Slide 12)</td>
+                <td class="p-3 text-slate-600">“Mutações que se alinham” e menção vaga à “perspectiva quântica”.</td>
+                <td class="p-3 text-slate-800">Precisão biológica (acúmulo progressivo de mutações) e especificação do objeto real da Biologia Quântica: hipótese de <strong>tunelamento de prótons</strong> em pontes de hidrogênio do DNA (modelo de Löwdin), ainda em pesquisa básica.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">7</td>
+                <td class="p-3 font-bold text-slate-900">Frequência e Vibração (Slide 19)</td>
+                <td class="p-3 text-slate-600">Frase solta “Os textos alertam para o erro...” sem referência acadêmica.</td>
+                <td class="p-3 text-slate-800">Ancoragem explícita na literatura de Física e Ensino de Física (SBF, RBEF, CBEF) somada a critérios mensuráveis em Hertz (Hz) e ao “Teste das 3 Perguntas”.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 text-center font-extrabold text-[#0284c7]">8</td>
+                <td class="p-3 font-bold text-slate-900">Método Científico (Slide 21)</td>
+                <td class="p-3 text-slate-600">Fluxo linear rígido em 5 etapas podia induzir visão algorítmica deformada da ciência.</td>
+                <td class="p-3 text-slate-800">Ressalva epistemológica (Chalmers): a ciência é processo coletivo, iterativo, sujeito a revisão por pares, refutação e constante aperfeiçoamento histórico.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BLOCO 2: ESTRATÉGIA DE TRANSPOSIÇÃO PARA O ENSINO MÉDIO (FREIRE, 3MP & PREBUNKING) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Bloco 2 • Transposição Didática para o Ensino Médio</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Pedagogia Dialógica (Freire), Três Momentos Pedagógicos (3MP) e Inoculação Cognitiva (Prebunking)
+          </h2>
+        </div>
+
+        <!-- 3MP -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/50 p-4 space-y-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">1º Momento • Problematização Inicial</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Escuta do Repertório Digital</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Levantamento dialógico das situações-limite presentes nas redes sociais dos jovens (“Onde vocês viram a palavra quântico?”), apresentando a pergunta-guia <strong>“Como sabemos que isso funciona?”</strong> sem ridicularizar vivências familiares.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-violet-200 bg-violet-50/50 p-4 space-y-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6d28d9]">2º Momento • Organização do Conhecimento</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Modelos Quânticos &amp; Evidências</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Estudo sistemático da quantização (E = h·ν), escalas/decoerência, aplicações médicas legítimas (TFD/SUS, RM, MCG) e desconstrução conceitual das falácias de frequência, salto quântico e observador consciente.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">3º Momento • Aplicação do Conhecimento</span>
+            <h3 class="font-extrabold text-slate-900 text-base">Autonomia e Multiplicação Crítica</h3>
+            <p class="text-slate-700 leading-relaxed">
+              Uso autônomo dos critérios científicos (Mecanismo + Equipamento + Protocolo + Evidência) para analisar notícias de saúde e orientar familiares diante de promessas milagrosas em vídeos curtos e mensagens.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Pilares Pedagógicos Antipseudociência -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <strong class="text-slate-900 block">1. Empatia com as pessoas, rigor com as alegações</strong>
+            <p class="text-slate-700 leading-relaxed">Muitas famílias recorrem a terapias alternativas em momentos de dor ou medo. Criticar o mecanismo e o marketing — preservando o respeito às pessoas — evita barreiras defensivas na aprendizagem.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <strong class="text-slate-900 block">2. Inoculação Cognitiva (Prebunking)</strong>
+            <p class="text-slate-700 leading-relaxed">Ensinar a reconhecer as estratégias retóricas recorrentes (jargão sedutor, conspiração, cura sem riscos, depoimento isolado) protege os estudantes inclusive contra golpes que ainda surgirão.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <strong class="text-slate-900 block">3. Substituir o mito por modelos físicos reais</strong>
+            <p class="text-slate-700 leading-relaxed">Nunca basta dizer “isso é falso”: é preciso preencher o vácuo conceitual com Física Moderna acessível, simulações virtuais e exemplos reais fascinantes (como a TFD no SUS e o GPS).</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+            <strong class="text-slate-900 block">4. Articulação Interdisciplinar e BNCC</strong>
+            <p class="text-slate-700 leading-relaxed">Integra diretamente <strong>Física</strong> (Física Moderna), <strong>Química</strong> (modelos atômicos, estados eletrônicos, ¹O₂), <strong>Biologia</strong> (DNA, mutações, fisiologia cardíaca) e <strong>Educação Digital e Midiática</strong> (análise crítica de fontes).</p>
+          </div>
+        </div>
+
+        <!-- Simulações Recomendadas do PhET Colorado -->
+        <div class="rounded-2xl bg-[#0b172a] text-white p-5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+            Recursos Virtuais Complementares Recomendados (PhET Colorado)
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <a href="https://phet.colorado.edu/pt_BR/simulations/photoelectric" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-white text-sm">Efeito Fotoelétrico ↗</div>
+                <p class="text-slate-300 mt-1">Comprovação da quantização da luz (E = h·ν) e da frequência de corte em diferentes metais.</p>
+              </div>
+              <span class="text-sky-300 font-bold">phet.colorado.edu</span>
+            </a>
+
+            <a href="https://phet.colorado.edu/pt_BR/simulations/quantum-wave-interference" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-white text-sm">Interferência de Ondas Quânticas ↗</div>
+                <p class="text-slate-300 mt-1">Visualização de fótons e elétrons únicos na dupla fenda e efeito do detector físico.</p>
+              </div>
+              <span class="text-sky-300 font-bold">phet.colorado.edu</span>
+            </a>
+
+            <a href="https://phet.colorado.edu/pt_BR/simulations/mri" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-white text-sm">Ressonância Magnética (MRI) ↗</div>
+                <p class="text-slate-300 mt-1">Interação entre campo magnético, spin nuclear e ondas de rádio no diagnóstico médico.</p>
+              </div>
+              <span class="text-sky-300 font-bold">phet.colorado.edu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 3: REFERÊNCIAS BIBLIOGRÁFICAS (NORMAS ABNT) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Bloco 3 • Fundamentação Bibliográfica Verificável</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Referências Bibliográficas (Normas ABNT)
+          </h2>
+        </div>
+
+        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed pl-2">
+          <li class="pl-4 -indent-4">
+            BRASIL. Ministério da Saúde. Secretaria de Ciência, Tecnologia, Inovação e Complexo da Saúde. Comissão Nacional de Incorporação de Tecnologias no Sistema Único de Saúde (CONITEC). <strong>Relatório de Recomendação: Terapia Fotodinâmica para o tratamento de Carcinoma Basocelular superficial e nodular</strong>. Brasília: Ministério da Saúde, 2023.
+          </li>
+          <li class="pl-4 -indent-4">
+            CHALMERS, Alan F. <strong>O que é ciência afinal?</strong> Tradução de Raul Fiker. São Paulo: Brasiliense, 1993.
+          </li>
+          <li class="pl-4 -indent-4">
+            DELIZOICOV, Demétrio; ANGOTTI, José André; PERNAMBUCO, Marta Maria. <strong>Ensino de Ciências: fundamentos e métodos</strong>. 4. ed. São Paulo: Cortez, 2011.
+          </li>
+          <li class="pl-4 -indent-4">
+            EISBERG, Robert; RESNICK, Robert. <strong>Física Quântica: átomos, moléculas, sólidos, núcleos e partículas</strong>. Tradução de Paulo Costa Ribeiro, Ênio Frota da Silveira e Marta Feijó Barroso. Rio de Janeiro: Elsevier / Campus, 1979.
+          </li>
+          <li class="pl-4 -indent-4">
+            FREIRE, Paulo. <strong>Pedagogia do Oprimido</strong>. 71. ed. Rio de Janeiro / São Paulo: Paz e Terra, 2019.
+          </li>
+          <li class="pl-4 -indent-4">
+            FREIRE JR., Olival; PESSOA JR., Osvaldo; BROMBERG, Joan Lisa (Org.). <strong>Teoria Quântica: estudos históricos e implicações culturais</strong>. Campina Grande: EDUEPB; São Paulo: Editora Livraria da Física, 2011.
+          </li>
+          <li class="pl-4 -indent-4">
+            MCFADDEN, Johnjoe; AL-KHALILI, Jim. <strong>Life on the Edge: The Coming of Age of Quantum Biology</strong>. London: Bantam Press, 2014.
+          </li>
+          <li class="pl-4 -indent-4">
+            NOVAES, Marcel; STUDART, Nelson. <strong>Mecânica Quântica Básica</strong>. São Paulo: Editora Livraria da Física, 2016. (Série MNPEF — Mestrado Nacional Profissional em Ensino de Física / Sociedade Brasileira de Física).
+          </li>
+          <li class="pl-4 -indent-4">
+            PESSOA JR., Osvaldo. <strong>Conceitos de Física Quântica</strong>. v. 1 e v. 2. São Paulo: Editora Livraria da Física, 2003/2006.
+          </li>
+          <li class="pl-4 -indent-4">
+            PhET INTERACTIVE SIMULATIONS. <strong>University of Colorado Boulder</strong>. Simulações interativas gratuitas: <em>Efeito Fotoelétrico</em>, <em>Interferência de Ondas Quânticas</em> e <em>Ressonância Magnética</em>. Disponível em: https://phet.colorado.edu/pt_BR/.
+          </li>
+          <li class="pl-4 -indent-4">
+            SOCIEDADE BRASILEIRA DE FÍSICA (SBF). Artigos e discussões sobre Ensino de Física Moderna e Contemporânea e combate ao misticismo quântico na <strong>Revista Brasileira de Ensino de Física (RBEF)</strong> e no <strong>Caderno Brasileiro de Ensino de Física (CBEF)</strong>. Disponível em: https://www.scielo.br/j/rbef/.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RODAPÉ INSTITUCIONAL ==================== -->
+  <footer class="bg-[#0b172a] text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left space-y-1">
+        <p class="text-xs sm:text-sm font-bold text-white">
+          QuantiPráxis • Portal de Divulgação, Ensino de Física Quântica e Letramento Científico — MNPEF
+        </p>
+        <p class="text-[11px] sm:text-xs text-slate-400">
+          Aviso de transparência: todos os diagramas vetoriais (SVG) e visualizações interativas (Canvas) exibidos nesta página são imagens/gráficos gerados por IA para fins estritamente didáticos.
+        </p>
+      </div>
+      <button type="button" id="btn-footer-qr" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sky-300 text-xs sm:text-sm font-bold border border-white/15 transition-colors shrink-0">
+        📱 Abrir QR Code em Tela Grande
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE PROJEÇÃO DO QR CODE ==================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-7 shadow-2xl border border-slate-200 space-y-5 text-slate-900">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+            Compartilhamento ao Vivo • Datashow
+          </span>
+          <h3 id="qr-modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+            Acesse o Portal QuantiPráxis no Celular
+          </h3>
+        </div>
+        <button type="button" id="btn-close-qr-modal" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <!-- QR Code Grande (300x300px) -->
+      <div class="flex flex-col items-center justify-center space-y-3">
+        <div id="modal-qr-container" class="qr-box w-[300px] h-[300px] max-w-full p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-inner flex items-center justify-center">
+          <!-- QR Code 300x300 gerado via JS -->
+        </div>
+        <p id="modal-qr-url-display" class="text-xs sm:text-sm font-mono font-bold text-[#0284c7] break-all text-center px-2"></p>
+      </div>
+
+      <!-- Campo Editável para URL do GitHub Pages -->
+      <div class="space-y-2 border-t border-slate-200 pt-4">
+        <label for="qr-url-input" class="block text-xs font-bold text-slate-700">
+          URL do site (edite caso publique em outro endereço do GitHub Pages):
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="qr-url-input" type="url" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-mono text-slate-900 focus:border-[#0284c7] focus:bg-white focus:outline-none" />
+          <button type="button" id="btn-update-qr" class="px-4 py-2 rounded-xl bg-[#6d28d9] hover:bg-violet-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
+            Atualizar QR Code
+          </button>
+        </div>
+      </div>
+
+      <!-- Botões de Ação -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span class="text-[11px] text-slate-500">
+          Aponte a câmera do celular para abrir instantaneamente.
+        </span>
+        <button type="button" id="btn-copy-qr-url" class="px-4 py-2.5 rounded-xl bg-[#0b172a] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors">
+          📋 Copiar Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST DE NOTIFICAÇÃO ==================== -->
+  <div id="qp-toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-[#0b172a] text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs sm:text-sm font-semibold"></div>
+
+  <!-- ==================== JAVASCRIPT PURO ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         UTILITÁRIOS
+         ===================================================================== */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('qp-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+
+      function copyTextReliable(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      /* =====================================================================
+         GERAÇÃO DO QR CODE (CDN QRCode.js + FALLBACK AUTOMÁTICO VIA API)
+         ===================================================================== */
+      function detectInitialUrl() {
+        try {
+          const proto = window.location.protocol;
+          const host = (window.location.hostname || '').toLowerCase();
+          const isPublicWeb =
+            (proto === 'http:' || proto === 'https:') &&
+            host &&
+            !host.includes('localhost') &&
+            !host.includes('127.0.0.1') &&
+            !host.includes('googleusercontent') &&
+            !host.includes('webcontainer');
+          if (isPublicWeb) {
+            return window.location.href;
+          }
+        } catch (err) {
+          // fallback abaixo
+        }
+        return 'https://gabrielfonsecaprofis.github.io/quantipraxis/';
+      }
+
+      let currentShareUrl = detectInitialUrl();
+
+      function renderQRCodeInto(container, url, sizePx) {
+        if (!container) return;
+        container.innerHTML = '';
+
+        const safeUrl = (url || '').trim() || 'https://gabrielfonsecaprofis.github.io/quantipraxis/';
+
+        // Tenta usar qrcodejs carregado via CDN
+        if (typeof window.QRCode === 'function') {
+          try {
+            new window.QRCode(container, {
+              text: safeUrl,
+              width: sizePx,
+              height: sizePx,
+              colorDark: '#0b172a',
+              colorLight: '#ffffff',
+              correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+            });
+            return;
+          } catch (err) {
+            // segue para o fallback
+          }
+        }
+
+        // Fallback automático via API qrserver.com
+        const img = document.createElement('img');
+        img.alt = 'QR Code de acesso ao portal QuantiPráxis';
+        img.width = sizePx;
+        img.height = sizePx;
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${sizePx}x${sizePx}&margin=12&data=${encodeURIComponent(safeUrl)}`;
+        img.onerror = function () {
+          container.innerHTML =
+            '<div class="p-3 text-center text-[11px] font-semibold text-slate-600">Sem conexão para gerar QR Code externo. Copie o link abaixo.</div>';
+        };
+        container.appendChild(img);
+      }
+
+      function syncAllQRCodes(newUrl) {
+        const cleaned = (newUrl || '').trim();
+        if (!cleaned) {
+          showToast('Informe uma URL válida para atualizar o QR Code.');
+          return;
+        }
+        currentShareUrl = cleaned;
+
+        const heroContainer = document.getElementById('hero-qr-container');
+        const modalContainer = document.getElementById('modal-qr-container');
+        const heroLabel = document.getElementById('hero-qr-url-label');
+        const modalLabel = document.getElementById('modal-qr-url-display');
+        const urlInput = document.getElementById('qr-url-input');
+
+        renderQRCodeInto(heroContainer, currentShareUrl, 118);
+        renderQRCodeInto(modalContainer, currentShareUrl, 272);
+
+        if (heroLabel) heroLabel.textContent = currentShareUrl;
+        if (modalLabel) modalLabel.textContent = currentShareUrl;
+        if (urlInput && urlInput.value !== currentShareUrl) urlInput.value = currentShareUrl;
+      }
+
+      const qrModal = document.getElementById('qr-modal');
+      function openQRModal() {
+        syncAllQRCodes(currentShareUrl);
+        qrModal.classList.remove('hidden');
+      }
+      function closeQRModal() {
+        qrModal.classList.add('hidden');
+      }
+
+      document.getElementById('btn-header-qr').addEventListener('click', openQRModal);
+      document.getElementById('btn-hero-qr-expand').addEventListener('click', openQRModal);
+      document.getElementById('btn-footer-qr').addEventListener('click', openQRModal);
+      document.getElementById('btn-close-qr-modal').addEventListener('click', closeQRModal);
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQRModal();
+      });
+
+      document.getElementById('btn-update-qr').addEventListener('click', () => {
+        const inputVal = document.getElementById('qr-url-input').value.trim();
+        syncAllQRCodes(inputVal);
+        showToast('QR Code atualizado com sucesso!');
+      });
+
+      document.getElementById('btn-copy-qr-url').addEventListener('click', () => {
+        const copied = copyTextReliable(currentShareUrl);
+        showToast(copied ? 'Link copiado para a área de transferência!' : 'Selecione e copie o link exibido.');
+      });
+
+      /* =====================================================================
+         NAVEGAÇÃO ENTRE AS 4 ABAS PRINCIPAIS
+         ===================================================================== */
+      const tabButtons = document.querySelectorAll('.main-tab-btn');
+      const tabPanels = {
+        noticias: document.getElementById('panel-noticias'),
+        fundamentos: document.getElementById('panel-fundamentos'),
+        desmistificacao: document.getElementById('panel-desmistificacao'),
+        transposicao: document.getElementById('panel-transposicao')
+      };
+
+      function switchTab(tabKey, shouldScroll) {
+        Object.keys(tabPanels).forEach((key) => {
+          tabPanels[key].classList.toggle('active', key === tabKey);
+        });
+
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === tabKey;
+          btn.className = active
+            ? 'main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border bg-[#0284c7] text-white border-sky-300 shadow-md'
+            : 'main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 border bg-white/10 text-slate-200 border-white/15 hover:bg-white/20';
+        });
+
+        if (tabKey === 'fundamentos') {
+          requestAnimationFrame(() => {
+            resizePhotoelectricCanvas();
+            resizeDoubleSlitCanvas();
+          });
+        }
+
+        if (shouldScroll) {
+          const anchor = document.getElementById('main-content-top');
+          if (anchor) {
+            const topY = anchor.getBoundingClientRect().top + window.scrollY - 120;
+            window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+      });
+
+      /* =====================================================================
+         ABA 1: 7 DOSSIÊS JORNALÍSTICO-CIENTÍFICOS + FILTROS
+         ===================================================================== */
+      const NEWS_DOSSIERS = [
+        {
+          id: 'd1',
+          number: '01',
+          statusLabel: 'Tecnologia Consolidada / SUS',
+          statusTone: 'emerald',
+          filterTags: ['Tecnologia Consolidada / SUS', 'Alerta de Distorção Midiática'],
+          source: 'CEPOF / IFSC-USP (Prof. Vanderlei Bagnato) & CONITEC / Ministério da Saúde (2023)',
+          title: 'Terapia Fotodinâmica (TFD) no SUS contra Câncer de Pele Não Melanoma',
+          summary:
+            'Tecnologia fotônica brasileira avaliada pela CONITEC e incorporada ao Sistema Único de Saúde em 2023 especificamente para o tratamento do Carcinoma Basocelular (CBC) superficial e nodular de baixo risco, oferecendo alternativa não cirúrgica de alta precisão estética e clínica.',
+          physics:
+            'Aplica-se um creme precursor fotossensibilizador que se converte e acumula preferencialmente nas células tumorais como protoporfirina IX (PpIX). Quando irradiada por fótons vermelhos (~630 nm; E = h·c/λ ≈ 1,97 eV) emitidos por LEDs semicondutores do aparelho brasileiro LINCE (ou lasers calibrados), a PpIX sofre absorção ressonante (S₀ → S₁), cruza por inversão de spin para o estado tripleto (T₁) e transfere energia ao oxigênio tripleto tecidual (³O₂), gerando oxigênio singleto citotóxico (¹O₂). Por difundir apenas dezenas de nanômetros em microssegundos, o ¹O₂ oxida seletivamente as células neoplásicas preservando o tecido sadio.',
+          limitsAndCounterpoint:
+            'Correção de exageros jornalísticos: reportagens costumam simplificar dizendo que o tumor “murcha e se resolve em 20 minutos”. Na prática clínica, há uma incubação prévia do creme de ~3 horas; os ~20 minutos correspondem apenas à sessão de iluminação (frequentemente em 2 sessões com intervalo semanal), e a regressão completa e cicatrização levam semanas. Além disso, a TFD não é cura universal para qualquer câncer e não substitui cirurgia em melanoma invasivo.'
+        },
+        {
+          id: 'd2',
+          number: '02',
+          statusLabel: 'Tecnologia Consolidada / Clínica Especializada',
+          statusTone: 'emerald',
+          filterTags: ['Tecnologia Consolidada / SUS', 'Alerta de Distorção Midiática'],
+          source: 'Metrologia Quântica Biomédica • Cardiologia & Cardiologia Fetal',
+          title: 'Magnetocardiografia (MCG) e Sensores Quânticos (SQUIDs e OPMs)',
+          summary:
+            'Exame diagnóstico não invasivo e sem contato com a pele que mapeia o campo magnético gerado pela atividade elétrica do coração, identificando arritmias, isquemias silenciosas e alterações cardíacas fetais ainda antes do nascimento.',
+          physics:
+            'As correntes iônicas cardíacas geram campos magnéticos entre 10 e 100 picoteslas (10⁻¹¹ a 10⁻¹⁰ T) — cerca de um milhão de vezes mais fracos que o campo magnético da Terra (~50 μT). Para detectá-los, empregam-se duas tecnologias quânticas distintas: (a) SQUIDs (Superconducting Quantum Interference Devices), baseados na quantização do fluxo magnético e no Efeito Josephson (tunelamento quântico de pares de Cooper em supercondutores resfriados a ~4 K); e (b) OPMs (Magnetômetros Bombeados Opticamente), que utilizam células de vapor alcalino (césio ou rubídio) e lasers para monitorar a precessão de spins eletrônicos sem necessidade de hélio líquido.',
+          limitsAndCounterpoint:
+            'Contraponto direto à pseudociência: na internet circulam falsos “ressonadores magnéticos quânticos USB” de mão que prometem diagnosticar dezenas de doenças em 1 minuto. Medir campos biomagnéticos reais exige blindagem magnética sofisticada (ou cancelamento ativo) e sensores quânticos de altíssima engenharia — jamais um bastão metálico plugado em notebook comum.'
+        },
+        {
+          id: 'd3',
+          number: '03',
+          statusLabel: 'Tecnologia Consolidada / SUS',
+          statusTone: 'emerald',
+          filterTags: ['Tecnologia Consolidada / SUS'],
+          source: 'Física Médica & Diagnóstico por Imagem (Alta Complexidade)',
+          title: 'Ressonância Magnética (RM) e Spin Nuclear no Diagnóstico por Imagem',
+          summary:
+            'Um dos pilares do diagnóstico médico contemporâneo: produz imagens anatômicas tridimensionais de altíssima resolução de tecidos moles (cérebro, medula, articulações e órgãos) sem empregar radiação ionizante.',
+          physics:
+            'Explora o spin nuclear (momento angular intrínseco puramente quântico) dos prótons de hidrogênio (¹H), abundantes na água e lipídios corporais. Bobinas supercondutoras geram campos magnéticos intensos (1,5 T a 3 T) que desdobram os níveis de energia dos spins (efeito Zeeman nuclear). Pulsos calibrados de ondas de rádio na frequência exata de Larmor excitam os spins; ao retornarem ao equilíbrio (tempos de relaxação T1 e T2), emitem sinais de radiofrequência que permitem reconstruir o contraste entre tecidos.',
+          limitsAndCounterpoint:
+            'A RM exemplifica perfeitamente a fórmula científica “Mecanismo + Equipamento + Protocolo + Evidência”. Diferentemente dos raios X e da tomografia computadorizada, os fótons de radiofrequência têm energia bilhões de vezes menor que a necessária para ionizar o DNA, tornando o exame seguro quando respeitadas as contraindicações magnéticas (como implantes ferromagnéticos).'
+        },
+        {
+          id: 'd4',
+          number: '04',
+          statusLabel: 'Pesquisa de Fronteira',
+          statusTone: 'amber',
+          filterTags: ['Pesquisa de Fronteira'],
+          source: 'Prêmio Nobel de Química 2023 (Bawendi, Brus e Ekimov) & Nanomedicina',
+          title: 'Pontos Quânticos (Quantum Dots) e Sistemas de “Drug Delivery”',
+          summary:
+            'Nanocristais semicondutores entre 2 e 10 nanômetros são investigados mundialmente para bioimagem fluorescente de alta estabilidade, teranóstica e liberação direcionada de fármacos em conjunto com nanopartículas superparamagnéticas (SPIONs).',
+          physics:
+            'Nessa escala nanométrica ocorre o confinamento quântico tridimensional dos elétrons — análogo ao problema fundamental da “partícula em uma caixa” da Mecânica Quântica. Quanto menor o diâmetro do cristal, maior o espaçamento entre níveis eletrônicos e maior a frequência do fóton fluorescente emitido (azul/violeta); cristais ligeiramente maiores emitem luz de menor energia (vermelho).',
+          limitsAndCounterpoint:
+            'Limite científico essencial: embora a aplicação em telas QLED já seja comercial, o uso clínico de pontos quânticos em humanos ainda enfrenta barreiras de toxicidade de metais pesados (como cádmio), exigindo encapsulamento biocompatível, desenvolvimento de pontos de carbono/silício e ensaios clínicos completos de segurança e eficácia.'
+        },
+        {
+          id: 'd5',
+          number: '05',
+          statusLabel: 'Pesquisa de Fronteira',
+          statusTone: 'amber',
+          filterTags: ['Pesquisa de Fronteira', 'Alerta de Distorção Midiática'],
+          source: 'Biologia Quântica (Modelo de Löwdin, 1963) & Websérie “Biologia Quântica na Medicina” (Débora Dummer Meira)',
+          title: 'Biologia Quântica, Tunelamento de Prótons no DNA e Oncologia Molecular',
+          summary:
+            'Pesquisas interdisciplinares unindo física computacional e genética do câncer investigam se efeitos quânticos microscópicos nas ligações químicas do DNA participam da taxa de mutações espontâneas associadas a neoplasias.',
+          physics:
+            'Partindo da hipótese de Per-Olov Löwdin (1963) revisitada por simulações quânticas contemporâneas (Slocombe, Al-Khalili e Sacchi), investiga-se o tunelamento quântico de prótons (H⁺) através da barreira de potencial nas pontes de hidrogênio entre bases nitrogenadas (especialmente Guanina–Citosina). Essa transferência pode gerar formas químicas raras (tautômeros) que, se sobreviverem durante a replicação celular, induzem erros pontuais de pareamento.',
+          limitsAndCounterpoint:
+            'Alerta crítico contra apropriações indevidas: trata-se de pesquisa básica sobre a física molecular de mutações espontâneas — não de um tratamento pronto. A imensa maioria dos cânceres humanos origina-se de fatores conhecidos (radiação UV, tabagismo, carcinógenos químicos, infecções virais, erros enzimáticos e hereditariedade), e esse campo JAMAIS valida discursos de “reprogramação quântica do DNA pelo pensamento”.'
+        },
+        {
+          id: 'd6',
+          number: '06',
+          statusLabel: 'Tecnologia Consolidada / Pesquisa Clínica Específica',
+          statusTone: 'emerald',
+          filterTags: ['Tecnologia Consolidada / SUS', 'Alerta de Distorção Midiática'],
+          source: 'Diretrizes Internacionais de Fotônica Clínica (MASCC/ISOO) & Biofísica',
+          title: 'Fotobiomodulação a Laser/LED de Baixa Potência e Manejo da Dor',
+          summary:
+            'Uso de fontes luminosas calibradas na faixa do vermelho e infravermelho próximo (600 a 1000 nm — a janela óptica terapêutica) com evidência clínica consolidada para mucosite oral oncológica e estudos controlados para dores musculoesqueléticas específicas.',
+          physics:
+            'Os fótons não ionizantes penetram alguns milímetros nos tecidos (onde água e hemoglobina absorvem menos luz) e são absorvidos por cromóforos mitocondriais, principalmente a enzima citocromo c oxidase. Essa excitação fotoquímica modula o estado redox da cadeia respiratória, a síntese de ATP, a liberação de óxido nítrico (NO) e a sinalização inflamatória, seguindo uma curva dose-resposta bifásica rigorosa (fluência em J/cm²).',
+          limitsAndCounterpoint:
+            'Rigor clínico e contraponto: a fotobiomodulação funciona por mecanismos biofísicos específicos e dose-dependentes — nada tem a ver com “energia positiva” ou “equilíbrio de chakras”. Sua eficácia deve ser avaliada separadamente para cada indicação clínica, não sendo uma panaceia para qualquer dor ou doença.'
+        },
+        {
+          id: 'd7',
+          number: '07',
+          statusLabel: 'Tecnologia Consolidada / Cotidiano',
+          statusTone: 'emerald',
+          filterTags: ['Tecnologia Consolidada / SUS'],
+          source: 'Metrologia Atômica, Física do Estado Sólido & Relatividade Aplicada',
+          title: 'GPS, Relógios Atômicos e o Cotidiano Quântico dentro dos Smartphones',
+          summary:
+            'Sem que a maioria das pessoas perceba, a Física Quântica opera continuamente em cada smartphone: nos bilhões de transistores do processador, nos LEDs da tela, nos sensores fotográficos e na triangulação por satélites GPS.',
+          physics:
+            'Semicondutores de silício dopado obedecem à Teoria de Bandas de Energia (consequência da Equação de Schrödinger em sólidos e do Princípio da Exclusão de Pauli); câmeras CMOS operam pelo Efeito Fotoelétrico; e os satélites GPS carregam relógios atômicos quânticos baseados na frequência ultraestável da transição hiperfina de átomos de Césio-133 ou Rubídio-87. Somando isso às correções da Relatividade Especial (−7 μs/dia) e Relatividade Geral (+45 μs/dia), corrige-se um desvio líquido de ~+38 μs/dia.',
+          limitsAndCounterpoint:
+            'Sem a combinação exata da Mecânica Quântica com a Relatividade de Einstein, o erro de posicionamento do GPS acumularia cerca de 10 a 11 km por dia! Isso desmistifica a ideia de que “quântico” seja algo oculto ou místico: trata-se da teoria mais testada e tecnologicamente fecunda da Física.'
+        }
+      ];
+
+      let activeNewsFilter = 'Todos';
+      let expandAllNewsFlag = false;
+
+      function getToneBadge(tone) {
+        if (tone === 'emerald') return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+        if (tone === 'amber') return 'bg-amber-100 text-amber-900 border-amber-300';
+        return 'bg-rose-100 text-rose-900 border-rose-300';
+      }
+
+      function renderNewsDossiers() {
+        const grid = document.getElementById('news-grid');
+        const label = document.getElementById('news-count-label');
+
+        const filtered =
+          activeNewsFilter === 'Todos'
+            ? NEWS_DOSSIERS
+            : NEWS_DOSSIERS.filter((item) => item.filterTags.includes(activeNewsFilter));
+
+        label.textContent = `Exibindo ${filtered.length} ${filtered.length === 1 ? 'dossiê científico' : 'dossiês científicos'}`;
+
+        document.querySelectorAll('.news-filter-btn').forEach((btn) => {
+          const isSelected = btn.dataset.newsFilter === activeNewsFilter;
+          btn.className = isSelected
+            ? 'news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-[#0b172a] text-white border-[#0b172a] shadow-sm'
+            : 'news-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        });
+
+        grid.innerHTML = filtered
+          .map((d) => {
+            const hasMediaFlag = d.filterTags.includes('Alerta de Distorção Midiática');
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-1 rounded-lg bg-[#0b172a] text-sky-300 text-xs font-mono font-extrabold">
+                        DOSSIÊ ${escapeHTML(d.number)}
+                      </span>
+                      <span class="text-xs font-extrabold px-3 py-1 rounded-full border ${getToneBadge(d.statusTone)}">
+                        ${escapeHTML(d.statusLabel)}
+                      </span>
+                      ${
+                        hasMediaFlag
+                          ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200">⚠️ Revisão de Distorção Midiática</span>'
+                          : ''
+                      }
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-500">
+                      Fonte / Referência: ${escapeHTML(d.source)}
+                    </p>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 leading-snug">
+                      ${escapeHTML(d.title)}
+                    </h3>
+                  </div>
+
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    ${escapeHTML(d.summary)}
+                  </p>
+
+                  <!-- Expansão do Conteúdo Científico e Crítico -->
+                  <details class="news-details group rounded-xl border border-slate-200 bg-slate-50/70" ${expandAllNewsFlag ? 'open' : ''}>
+                    <summary class="cursor-pointer px-4 py-3 text-xs sm:text-sm font-extrabold text-[#0b172a] flex items-center justify-between select-none hover:bg-slate-100/80 rounded-xl transition-colors">
+                      <span>⚛️ Expandir Análise Completa: Mecanismo Quântico, Limites Clínicos &amp; Contraponto Midiático</span>
+                      <span class="text-[#0284c7] group-open:rotate-180 transition-transform ml-2">▼</span>
+                    </summary>
+
+                    <div class="p-4 pt-2 grid grid-cols-1 lg:grid-cols-2 gap-4 border-t border-slate-200 text-xs sm:text-sm">
+                      <div class="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+                        <div class="font-extrabold text-[#0284c7] uppercase text-[11px] tracking-wider">
+                          Relação com a Física Quântica (Mecanismo Real)
+                        </div>
+                        <p class="text-slate-800 leading-relaxed">${escapeHTML(d.physics)}</p>
+                      </div>
+
+                      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-1.5">
+                        <div class="font-extrabold text-amber-900 uppercase text-[11px] tracking-wider">
+                          Limites Científicos, Revisão Midiática &amp; Contraponto
+                        </div>
+                        <p class="text-slate-800 leading-relaxed">${escapeHTML(d.limitsAndCounterpoint)}</p>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.news-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNewsFilter = btn.dataset.newsFilter;
+          renderNewsDossiers();
+        });
+      });
+
+      document.getElementById('btn-expand-all-news').addEventListener('click', () => {
+        expandAllNewsFlag = true;
+        document.querySelectorAll('.news-details').forEach((d) => (d.open = true));
+      });
+
+      document.getElementById('btn-collapse-all-news').addEventListener('click', () => {
+        expandAllNewsFlag = false;
+        document.querySelectorAll('.news-details').forEach((d) => (d.open = false));
+      });
+
+      /* =====================================================================
+         ABA 2 — SIMULADOR 1 (CANVAS): EFEITO FOTOELÉTRICO
+         ===================================================================== */
+      const METALS = {
+        na: { name: 'Sódio (Na)', phi: 2.3, color: '#cbd5e1' },
+        zn: { name: 'Zinco (Zn)', phi: 4.3, color: '#94a3b8' },
+        cu: { name: 'Cobre (Cu)', phi: 4.7, color: '#d97706' }
+      };
+
+      const peState = {
+        metal: 'na',
+        lambda: 420, // 200..750 nm
+        intensity: 6, // 1..10
+        photons: [],
+        electrons: [],
+        spawnAcc: 0
+      };
+
+      const peCanvas = document.getElementById('canvas-photoelectric');
+      const peCtx = peCanvas.getContext('2d');
+
+      function wavelengthToSpectrum(nm) {
+        if (nm < 380) return { hex: '#a855f7', label: 'Ultravioleta (UV)' };
+        if (nm < 450) return { hex: '#6366f1', label: 'Violeta' };
+        if (nm < 495) return { hex: '#38bdf8', label: 'Azul' };
+        if (nm < 570) return { hex: '#22c55e', label: 'Verde' };
+        if (nm < 590) return { hex: '#eab308', label: 'Amarelo' };
+        if (nm < 620) return { hex: '#f97316', label: 'Laranja' };
+        return { hex: '#ef4444', label: 'Vermelho' };
+      }
+
+      function updatePhotoelectricUI() {
+        const metal = METALS[peState.metal];
+        const ePhoton = 1239.84 / peState.lambda; // eV
+        const freqTHz = 299792.458 / peState.lambda;
+        const cutoffNm = Math.round(1239.84 / metal.phi);
+        const kMax = Math.max(0, ePhoton - metal.phi);
+        const spec = wavelengthToSpectrum(peState.lambda);
+
+        document.getElementById('pe-lambda-val').textContent = `${peState.lambda} nm`;
+        document.getElementById('pe-intensity-val').textContent = `${peState.intensity * 10}%`;
+        document.getElementById('pe-efoton').textContent = `${ePhoton.toFixed(2)} eV`;
+        document.getElementById('pe-freq').textContent = `${freqTHz.toFixed(0)} THz`;
+        document.getElementById('pe-phi').textContent = `${metal.phi.toFixed(2)} eV`;
+        document.getElementById('pe-cutoff').textContent = `Corte: ${cutoffNm} nm`;
+        document.getElementById('pe-kmax').textContent = `${kMax.toFixed(2)} eV`;
+        document.getElementById('pe-band').textContent = spec.label;
+
+        const fb = document.getElementById('pe-feedback-box');
+        if (ePhoton > metal.phi) {
+          fb.className =
+            'p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed';
+          fb.innerHTML = `<strong>✓ Emissão Fotoelétrica Ativa (h·ν &gt; φ):</strong> Cada fóton (${spec.label}, ${peState.lambda} nm) transporta <strong>${ePhoton.toFixed(2)} eV</strong>, superando a função trabalho do ${metal.name} (<strong>${metal.phi.toFixed(2)} eV</strong>). Os fotoelétrons emergem com energia cinética máxima <strong>K_máx = ${kMax.toFixed(2)} eV</strong>. Variar a intensidade altera a quantidade de elétrons por segundo, não K_máx.`;
+        } else {
+          fb.className =
+            'p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs sm:text-sm leading-relaxed';
+          fb.innerHTML = `<strong>⚠ Abaixo da Frequência de Corte (h·ν ≤ φ):</strong> Cada fóton carrega apenas <strong>${ePhoton.toFixed(2)} eV</strong> (menor que φ = <strong>${metal.phi.toFixed(2)} eV</strong> do ${metal.name}). Mesmo com intensidade máxima (100%), nenhum elétron é arrancado — demonstração direta da quantização da luz proposta por Einstein (1905).`;
+        }
+
+        document.querySelectorAll('.metal-btn').forEach((btn) => {
+          const active = btn.dataset.metal === peState.metal;
+          btn.className = active
+            ? 'metal-btn p-2.5 rounded-xl border-2 text-center transition-all bg-[#0b172a] text-white border-[#0284c7]'
+            : 'metal-btn p-2.5 rounded-xl border-2 text-center transition-all bg-white text-slate-800 border-slate-200 hover:bg-slate-100';
+        });
+      }
+
+      function resizePhotoelectricCanvas() {
+        if (!peCanvas || !peCanvas.parentElement) return;
+        const rect = peCanvas.parentElement.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        peCanvas.width = rect.width * dpr;
+        peCanvas.height = rect.height * dpr;
+        peCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function stepPhotoelectric(dt) {
+        const w = peCanvas.parentElement.clientWidth || 600;
+        const h = peCanvas.parentElement.clientHeight || 280;
+        const plateX = Math.max(96, w * 0.25);
+        const collectorX = w - 42;
+        const metal = METALS[peState.metal];
+        const ePhoton = 1239.84 / peState.lambda;
+        const kMax = Math.max(0, ePhoton - metal.phi);
+        const spec = wavelengthToSpectrum(peState.lambda);
+
+        peCtx.clearRect(0, 0, w, h);
+
+        // Grade sutil
+        peCtx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        peCtx.lineWidth = 1;
+        for (let x = 24; x < w; x += 36) {
+          peCtx.beginPath();
+          peCtx.moveTo(x, 0);
+          peCtx.lineTo(x, h);
+          peCtx.stroke();
+        }
+
+        // Emissor de luz
+        peCtx.save();
+        peCtx.translate(34, 40);
+        peCtx.rotate(Math.PI / 5);
+        peCtx.fillStyle = '#334155';
+        peCtx.fillRect(-16, -12, 34, 24);
+        peCtx.fillStyle = spec.hex;
+        peCtx.fillRect(14, -10, 8, 20);
+        peCtx.restore();
+
+        // Placa Metálica
+        peCtx.fillStyle = metal.color;
+        peCtx.fillRect(plateX - 10, 46, 16, h - 84);
+        peCtx.fillStyle = '#f1f5f9';
+        peCtx.font = 'bold 12px Inter, sans-serif';
+        peCtx.fillText(metal.name, plateX - 32, 33);
+
+        // Coletor
+        peCtx.fillStyle = '#475569';
+        peCtx.fillRect(collectorX, 46, 10, h - 84);
+        peCtx.fillStyle = '#94a3b8';
+        peCtx.fillText('Coletor', collectorX - 24, 33);
+
+        // Spawn de fótons
+        peState.spawnAcc += dt * (peState.intensity * 2.5);
+        while (peState.spawnAcc >= 1) {
+          peState.spawnAcc -= 1;
+          const targetY = 64 + Math.random() * (h - 122);
+          const startX = 48;
+          const startY = 48;
+          const dx = plateX - 10 - startX;
+          const dy = targetY - startY;
+          const dist = Math.hypot(dx, dy) || 1;
+          const speed = 265;
+          peState.photons.push({
+            x: startX,
+            y: startY,
+            vx: (dx / dist) * speed,
+            vy: (dy / dist) * speed,
+            color: spec.hex,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Desenhar fótons
+        for (let i = peState.photons.length - 1; i >= 0; i--) {
+          const p = peState.photons[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.phase += dt * 24;
+
+          peCtx.strokeStyle = p.color;
+          peCtx.lineWidth = 2.4;
+          peCtx.beginPath();
+          for (let s = -12; s <= 12; s += 3) {
+            const wx = p.x + s;
+            const wy = p.y + Math.sin(s * 0.45 + p.phase) * 4;
+            if (s === -12) peCtx.moveTo(wx, wy);
+            else peCtx.lineTo(wx, wy);
+          }
+          peCtx.stroke();
+
+          if (p.x >= plateX - 10) {
+            if (kMax > 0) {
+              const speedE = 92 + Math.sqrt(kMax) * 112;
+              peState.electrons.push({
+                x: plateX + 8,
+                y: p.y,
+                vx: speedE * (0.85 + Math.random() * 0.3),
+                vy: (Math.random() - 0.5) * 34
+              });
+            }
+            peState.photons.splice(i, 1);
+          }
+        }
+
+        // Desenhar elétrons ejetados
+        for (let i = peState.electrons.length - 1; i >= 0; i--) {
+          const el = peState.electrons[i];
+          el.x += el.vx * dt;
+          el.y += el.vy * dt;
+
+          peCtx.fillStyle = '#38bdf8';
+          peCtx.beginPath();
+          peCtx.arc(el.x, el.y, 4.6, 0, Math.PI * 2);
+          peCtx.fill();
+
+          peCtx.fillStyle = '#0b172a';
+          peCtx.font = 'bold 8px sans-serif';
+          peCtx.fillText('-', el.x - 2, el.y + 2.5);
+
+          if (el.x >= collectorX || el.y < 30 || el.y > h - 20) {
+            peState.electrons.splice(i, 1);
+          }
+        }
+      }
+
+      document.getElementById('pe-lambda').addEventListener('input', (e) => {
+        peState.lambda = Number(e.target.value);
+        updatePhotoelectricUI();
+      });
+
+      document.getElementById('pe-intensity').addEventListener('input', (e) => {
+        peState.intensity = Number(e.target.value);
+        updatePhotoelectricUI();
+      });
+
+      document.querySelectorAll('.metal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          peState.metal = btn.dataset.metal;
+          updatePhotoelectricUI();
+        });
+      });
+
+      /* =====================================================================
+         ABA 2 — SIMULADOR 2 (CANVAS): DUPLA FENDA & DECOERÊNCIA TÉRMICA
+         ===================================================================== */
+      const slitState = {
+        detectorOn: false,
+        temp: 0, // 0..310 K
+        paused: false,
+        particles: [],
+        hits: [],
+        spawnAcc: 0
+      };
+
+      const slitCanvas = document.getElementById('canvas-double-slit');
+      const slitCtx = slitCanvas.getContext('2d');
+
+      function getCoherence() {
+        if (slitState.detectorOn) return 0;
+        if (slitState.temp <= 0) return 1;
+        return Math.max(0, Math.exp(-slitState.temp / 52));
+      }
+
+      // Função de densidade de probabilidade analítica para plotar a curva suave no anteparo
+      function theoreticalIntensity(y, h, coherence) {
+        const center = h / 2;
+        const dy = y - center;
+        const slitOffset = Math.min(34, h * 0.125);
+        // Padrão clássico (soma de duas gaussianas)
+        const g1 = Math.exp(-((dy - slitOffset) ** 2) / (2 * 22 * 22));
+        const g2 = Math.exp(-((dy + slitOffset) ** 2) / (2 * 22 * 22));
+        const classical = 0.55 * (g1 + g2);
+
+        // Padrão quântico coerente (envelope * cos²)
+        const env = Math.exp(-(dy * dy) / (2 * 64 * 64));
+        const phase = (dy / 14.5) * Math.PI;
+        const quantum = env * (0.5 + 0.5 * Math.cos(phase));
+
+        return coherence * quantum + (1 - coherence) * classical;
+      }
+
+      function sampleSlitImpactY(h) {
+        const coh = getCoherence();
+        for (let tries = 0; tries < 70; tries++) {
+          const y = 20 + Math.random() * (h - 40);
+          const p = theoreticalIntensity(y, h, coh);
+          if (Math.random() < p) return y;
+        }
+        return h / 2;
+      }
+
+      function spawnSlitParticle(w, h) {
+        const slitX = w * 0.35;
+        const screenX = w * 0.72;
+        const slitOffset = Math.min(34, h * 0.125);
+        const which = Math.random() < 0.5 ? -1 : 1;
+        slitState.particles.push({
+          x: 34,
+          y: h / 2,
+          slitX,
+          screenX,
+          slitY: h / 2 + which * slitOffset,
+          targetY: sampleSlitImpactY(h),
+          stage: 0,
+          speed: 245 + Math.random() * 40
+        });
+      }
+
+      function updateSlitUI() {
+        const coh = getCoherence();
+        const cohPct = Math.round(coh * 100);
+        const kbtMeV = (slitState.temp * 0.08617).toFixed(1).replace('.', ',');
+
+        const toggleBtn = document.getElementById('slit-detector-toggle');
+        toggleBtn.setAttribute('aria-pressed', String(slitState.detectorOn));
+        if (slitState.detectorOn) {
+          toggleBtn.textContent = 'LIGADO';
+          toggleBtn.className =
+            'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all shrink-0 border bg-amber-500 text-slate-950 border-amber-400 shadow-sm';
+        } else {
+          toggleBtn.textContent = 'DESLIGADO';
+          toggleBtn.className =
+            'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all shrink-0 border bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        }
+
+        document.getElementById('slit-temp-val').textContent =
+          slitState.temp === 0
+            ? '0 K (Vácuo Isolado)'
+            : slitState.temp === 310
+            ? '310 K (Corpo Humano • 37 °C)'
+            : `${slitState.temp} K`;
+
+        document.getElementById('slit-coherence-display').textContent = `${cohPct}%`;
+        document.getElementById('slit-coherence-bar').style.width = `${cohPct}%`;
+        document.getElementById('slit-kbt-display').textContent = `${kbtMeV} meV`;
+
+        const fb = document.getElementById('slit-feedback');
+        if (slitState.detectorOn) {
+          fb.innerHTML =
+            '<strong>Detector Físico Ativo (Coerência 0%):</strong> A simples interação física do elétron com o sensor na fenda — mesmo dentro de uma sala trancada sem nenhum observador humano olhando — destrói as franjas de interferência e recupera a curva clássica somada.';
+        } else if (slitState.temp === 0) {
+          fb.innerHTML =
+            '<strong>Regime Quântico Coerente (0 K, Coerência 100%):</strong> Isolado do ambiente, cada elétron evolui em superposição pelas duas fendas e exibe franjas nítidas de interferência construtiva e destrutiva no anteparo.';
+        } else if (slitState.temp >= 250) {
+          fb.innerHTML = `<strong>Decoerência Térmica Total (${slitState.temp} K • k_B·T ≈ ${kbtMeV} meV):</strong> Na temperatura do corpo humano (310 K), colisões ambientais contínuas embaralham a fase quântica instantaneamente (&lt; 10⁻²⁰ s), eliminando as franjas de interferência.`;
+        } else {
+          fb.innerHTML = `<strong>Decoerência Parcial (${slitState.temp} K • Coerência ${cohPct}%):</strong> À medida que o acoplamento térmico aumenta, o contraste das franjas de interferência se atenua suavemente até convergir para o padrão clássico.`;
+        }
+      }
+
+      function resizeDoubleSlitCanvas() {
+        if (!slitCanvas || !slitCanvas.parentElement) return;
+        const rect = slitCanvas.parentElement.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        slitCanvas.width = rect.width * dpr;
+        slitCanvas.height = rect.height * dpr;
+        slitCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function stepDoubleSlit(dt) {
+        const w = slitCanvas.parentElement.clientWidth || 600;
+        const h = slitCanvas.parentElement.clientHeight || 300;
+        const slitX = w * 0.35;
+        const screenX = w * 0.72;
+        const slitOffset = Math.min(34, h * 0.125);
+        const coh = getCoherence();
+
+        slitCtx.clearRect(0, 0, w, h);
+
+        // Partículas de ruído térmico ambiental
+        if (slitState.temp > 0) {
+          const dots = Math.min(50, Math.round(slitState.temp / 6));
+          slitCtx.fillStyle = 'rgba(251, 191, 36, 0.24)';
+          for (let i = 0; i < dots; i++) {
+            const rx = slitX - 30 + Math.random() * (screenX - slitX + 40);
+            const ry = 18 + Math.random() * (h - 36);
+            slitCtx.beginPath();
+            slitCtx.arc(rx, ry, 2, 0, Math.PI * 2);
+            slitCtx.fill();
+          }
+        }
+
+        // Fonte de Elétrons
+        slitCtx.fillStyle = '#334155';
+        slitCtx.fillRect(10, h / 2 - 14, 26, 28);
+        slitCtx.fillStyle = '#38bdf8';
+        slitCtx.font = 'bold 11px Inter, sans-serif';
+        slitCtx.fillText('Fonte e⁻', 8, h / 2 - 22);
+
+        // Barreira com Dupla Fenda
+        const gapHalf = 7;
+        const s1 = h / 2 - slitOffset;
+        const s2 = h / 2 + slitOffset;
+        slitCtx.fillStyle = '#64748b';
+        slitCtx.fillRect(slitX - 4, 16, 8, s1 - gapHalf - 16);
+        slitCtx.fillRect(slitX - 4, s1 + gapHalf, 8, s2 - gapHalf - (s1 + gapHalf));
+        slitCtx.fillRect(slitX - 4, s2 + gapHalf, 8, h - 16 - (s2 + gapHalf));
+
+        // Indicador visual do detector físico
+        if (slitState.detectorOn) {
+          slitCtx.strokeStyle = '#f59e0b';
+          slitCtx.lineWidth = 2.2;
+          slitCtx.strokeRect(slitX - 14, s1 - 12, 28, 24);
+          slitCtx.strokeRect(slitX - 14, s2 - 12, 28, 24);
+          slitCtx.fillStyle = '#fbbf24';
+          slitCtx.font = 'bold 10px Inter, sans-serif';
+          slitCtx.fillText('Detector Físico ON', slitX - 44, 13);
+        }
+
+        // Anteparo
+        slitCtx.fillStyle = '#1e293b';
+        slitCtx.fillRect(screenX, 16, 12, h - 32);
+        slitCtx.fillStyle = '#cbd5e1';
+        slitCtx.font = 'bold 11px Inter, sans-serif';
+        slitCtx.fillText('Anteparo & Curva I(y)', screenX - 10, 13);
+
+        // Spawn contínuo
+        if (!slitState.paused) {
+          slitState.spawnAcc += dt * 15;
+          while (slitState.spawnAcc >= 1) {
+            slitState.spawnAcc -= 1;
+            spawnSlitParticle(w, h);
+          }
+        }
+
+        // Atualizar e desenhar elétrons em trânsito
+        for (let i = slitState.particles.length - 1; i >= 0; i--) {
+          const p = slitState.particles[i];
+          if (p.stage === 0) {
+            const dx = p.slitX - p.x;
+            const dy = p.slitY - p.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            p.x += (dx / dist) * p.speed * dt;
+            p.y += (dy / dist) * p.speed * dt;
+            if (p.x >= p.slitX) p.stage = 1;
+          } else {
+            const dx = p.screenX - p.x;
+            const dy = p.targetY - p.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            p.x += (dx / dist) * p.speed * dt;
+            p.y += (dy / dist) * p.speed * dt;
+            if (p.x >= p.screenX) {
+              slitState.hits.push(p.targetY);
+              if (slitState.hits.length > 750) slitState.hits.shift();
+              slitState.particles.splice(i, 1);
+              continue;
+            }
+          }
+
+          if (p.stage === 1 && coh > 0.25) {
+            slitCtx.strokeStyle = `rgba(56, 189, 248, ${0.26 * coh})`;
+            slitCtx.lineWidth = 1.4;
+            slitCtx.beginPath();
+            slitCtx.arc(slitX, s1, Math.max(4, p.x - slitX), -0.52, 0.52);
+            slitCtx.stroke();
+            slitCtx.beginPath();
+            slitCtx.arc(slitX, s2, Math.max(4, p.x - slitX), -0.52, 0.52);
+            slitCtx.stroke();
+          }
+
+          slitCtx.fillStyle = '#38bdf8';
+          slitCtx.beginPath();
+          slitCtx.arc(p.x, p.y, 3.4, 0, Math.PI * 2);
+          slitCtx.fill();
+        }
+
+        // Impactos no anteparo
+        slitState.hits.forEach((hy) => {
+          slitCtx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+          slitCtx.fillRect(screenX + 2, hy - 1.3, 8, 2.6);
+        });
+
+        // Curva teórica suave de intensidade à direita do anteparo
+        const curveBaseX = screenX + 18;
+        const curveMaxW = Math.max(40, w - curveBaseX - 14);
+        slitCtx.beginPath();
+        slitCtx.moveTo(curveBaseX, 18);
+        for (let y = 18; y <= h - 18; y += 2) {
+          const val = theoreticalIntensity(y, h, coh);
+          slitCtx.lineTo(curveBaseX + val * curveMaxW, y);
+        }
+        slitCtx.lineTo(curveBaseX, h - 18);
+        slitCtx.closePath();
+        slitCtx.fillStyle = coh > 0.4 ? 'rgba(56, 189, 248, 0.25)' : 'rgba(251, 191, 36, 0.24)';
+        slitCtx.fill();
+
+        slitCtx.strokeStyle = coh > 0.4 ? '#38bdf8' : '#fbbf24';
+        slitCtx.lineWidth = 2.4;
+        slitCtx.beginPath();
+        for (let y = 18; y <= h - 18; y += 2) {
+          const val = theoreticalIntensity(y, h, coh);
+          const xPos = curveBaseX + val * curveMaxW;
+          if (y === 18) slitCtx.moveTo(xPos, y);
+          else slitCtx.lineTo(xPos, y);
+        }
+        slitCtx.stroke();
+      }
+
+      document.getElementById('slit-detector-toggle').addEventListener('click', () => {
+        slitState.detectorOn = !slitState.detectorOn;
+        slitState.hits = [];
+        updateSlitUI();
+      });
+
+      document.getElementById('slit-temp').addEventListener('input', (e) => {
+        slitState.temp = Number(e.target.value);
+        slitState.hits = [];
+        updateSlitUI();
+      });
+
+      document.querySelectorAll('.temp-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.tempJump);
+          slitState.temp = val;
+          if (val === 0) slitState.detectorOn = false;
+          document.getElementById('slit-temp').value = val;
+          slitState.hits = [];
+          updateSlitUI();
+        });
+      });
+
+      document.getElementById('slit-btn-pause').addEventListener('click', (e) => {
+        slitState.paused = !slitState.paused;
+        e.target.textContent = slitState.paused ? '▶️ Retomar' : '⏸️ Pausar';
+      });
+
+      document.getElementById('slit-btn-reset').addEventListener('click', () => {
+        slitState.hits = [];
+        slitState.particles = [];
+      });
+
+      /* =====================================================================
+         LOOP DE ANIMAÇÃO E INICIALIZAÇÃO
+         ===================================================================== */
+      let lastTime = performance.now();
+      function animateLoop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (tabPanels.fundamentos.classList.contains('active')) {
+          stepPhotoelectric(dt);
+          stepDoubleSlit(dt);
+        }
+        requestAnimationFrame(animateLoop);
+      }
+
+      window.addEventListener('resize', () => {
+        resizePhotoelectricCanvas();
+        resizeDoubleSlitCanvas();
+      });
+
+      window.addEventListener('load', () => {
+        switchTab('noticias', false);
+        renderNewsDossiers();
+        updatePhotoelectricUI();
+        updateSlitUI();
+        resizePhotoelectricCanvas();
+        resizeDoubleSlitCanvas();
+        syncAllQRCodes(currentShareUrl);
+        requestAnimationFrame(animateLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
